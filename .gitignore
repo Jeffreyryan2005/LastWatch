@@ -8,5 +8,6 @@ coverage/
 .lastwatch/worktrees/
 .lastwatch/state.json.tmp
 .omega/
+runs/tirion-subagent-sessions.json*
 .DS_Store
 Thumbs.db

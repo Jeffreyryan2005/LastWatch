@@ -380,24 +380,35 @@ export async function runShift(options: ShiftRunnerOptions): Promise<ShiftRunRes
             options.onEvent
           );
 
-          let gateStatus: "OK" | "ERROR" | "WARN" | "SKIPPED" = "SKIPPED";
+          let gateStatus: "OK" | "ERROR" | "WARN" | "SKIPPED" | "PR_PENDING" = "SKIPPED";
           let branchScanDetail: string | undefined;
           if (sonar.isConfigured()) {
             const activeScan = scanCandidateWorktree(cwd, branchName, env);
+            const detailLower = activeScan.detail.toLowerCase();
+            const branchPlanLimited =
+              activeScan.ran &&
+              activeScan.exitCode !== 0 &&
+              detailLower.includes("not allowed to access data from non main branches");
             const autoAnalysisConflict =
               activeScan.ran &&
               activeScan.exitCode !== 0 &&
-              (activeScan.detail.toLowerCase().includes("automatic analysis") ||
-                activeScan.detail.toLowerCase().includes("repositorynotfoundexception"));
-            if (activeScan.ran && !autoAnalysisConflict) {
+              (detailLower.includes("automatic analysis") ||
+                detailLower.includes("repositorynotfoundexception"));
+            if (activeScan.ran && !autoAnalysisConflict && !branchPlanLimited) {
               branchScanDetail = activeScan.detail;
               gateStatus = activeScan.exitCode === 0 ? "OK" : "ERROR";
+            } else if (branchPlanLimited) {
+              branchScanDetail =
+                "SonarQube Free plan blocks non-main branch gates; deferring final gate check to GitHub Pull Request analysis.";
+              gateStatus = "PR_PENDING";
             } else if (autoAnalysisConflict) {
               branchScanDetail =
                 "SonarQube Automatic Analysis is enabled; fell back to remote quality-gate read (PR decoration scans the branch on push).";
             }
             const gate = await sonar.fetchQualityGate(
-              activeScan.ran && !autoAnalysisConflict ? branchName : config.target.baseBranch
+              activeScan.ran && !autoAnalysisConflict && !branchPlanLimited
+                ? branchName
+                : config.target.baseBranch
             ).catch(() => sonar.fetchQualityGate(config.target.baseBranch));
             state.latestGate = gate;
             if (!activeScan.ran || autoAnalysisConflict) {
@@ -420,7 +431,10 @@ export async function runShift(options: ShiftRunnerOptions): Promise<ShiftRunRes
 
           const testsOk = probe.passedRuns === probe.totalRuns;
           const gateOk =
-            !config.policy.requirePassingQualityGate || gateStatus === "OK" || gateStatus === "SKIPPED";
+            !config.policy.requirePassingQualityGate ||
+            gateStatus === "OK" ||
+            gateStatus === "SKIPPED" ||
+            gateStatus === "PR_PENDING";
 
           const updatedOutcome: AttemptRecord["outcome"] = !testsOk
             ? "tests_failed"

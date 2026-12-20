@@ -1,0 +1,758 @@
+{
+  "shiftId": "shift-2026-12-20t1101z",
+  "startedAt": "2026-12-20T11:01:23.318Z",
+  "updatedAt": "2026-12-20T19:02:35.709Z",
+  "status": "completed",
+  "targetRepo": "C:\\Users\\user\\Desktop\\Night shift",
+  "baseBranch": "main",
+  "cycleCount": 16,
+  "completedCycles": 16,
+  "items": [
+    {
+      "id": "sonar-AaKSxkTNJ7EgO8WEUFym",
+      "fingerprint": "sonar:githubactions:S6505:.github/workflows/ci.yml:25",
+      "kind": "sonar_issue",
+      "severity": "MAJOR",
+      "title": "VULNERABILITY: Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation.",
+      "riskScore": 75,
+      "evidence": {
+        "filePath": ".github/workflows/ci.yml",
+        "line": 25,
+        "rule": "githubactions:S6505",
+        "sonarKey": "AaKSxkTNJ7EgO8WEUFym",
+        "summary": "MAJOR VULNERABILITY (githubactions:S6505) at .github/workflows/ci.yml:25 — Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation."
+      },
+      "status": "reverted",
+      "lastCompletedStep": "steward",
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedAt": "2026-12-20T11:03:25.649Z",
+          "finishedAt": "2026-12-20T11:03:48.705Z",
+          "tirionSessionId": "sess_6ffcecc8fb9d5349",
+          "exitClassification": "success",
+          "diffLines": 0,
+          "filesChanged": [],
+          "policyViolations": [
+            "Empty patch: no files were modified."
+          ],
+          "testPassCount": 0,
+          "testRunCount": 0,
+          "outcome": "policy_blocked",
+          "reason": "Empty patch: no files were modified.",
+          "tokensUsed": 22706,
+          "durationMs": 23056
+        }
+      ],
+      "updatedAt": "2026-12-20T11:03:49.924Z",
+      "branchName": "lastwatch/sonar-AaKSxkTNJ7EgO8WEUFym",
+      "finalReason": "Empty patch: no files were modified.",
+      "issueUrl": "https://github.com/Jeffreyryan2005/LastWatch/issues/4"
+    },
+    {
+      "id": "sonar-AaKSxkTNJ7EgO8WEUFyn",
+      "fingerprint": "sonar:githubactions:S7637:.github/workflows/ci.yml:34",
+      "kind": "sonar_issue",
+      "severity": "MAJOR",
+      "title": "VULNERABILITY: Use full commit SHA hash for this dependency.",
+      "riskScore": 75,
+      "evidence": {
+        "filePath": ".github/workflows/ci.yml",
+        "line": 34,
+        "rule": "githubactions:S7637",
+        "sonarKey": "AaKSxkTNJ7EgO8WEUFyn",
+        "summary": "MAJOR VULNERABILITY (githubactions:S7637) at .github/workflows/ci.yml:34 — Use full commit SHA hash for this dependency."
+      },
+      "status": "reverted",
+      "lastCompletedStep": "steward",
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedAt": "2026-12-20T11:03:50.643Z",
+          "finishedAt": "2026-12-20T11:04:08.676Z",
+          "tirionSessionId": "sess_14e7cad5732a7d69",
+          "exitClassification": "success",
+          "diffLines": 0,
+          "filesChanged": [],
+          "policyViolations": [
+            "Empty patch: no files were modified."
+          ],
+          "testPassCount": 0,
+          "testRunCount": 0,
+          "outcome": "policy_blocked",
+          "reason": "Empty patch: no files were modified.",
+          "tokensUsed": 22695,
+          "durationMs": 18033
+        }
+      ],
+      "updatedAt": "2026-12-20T11:04:09.698Z",
+      "branchName": "lastwatch/sonar-AaKSxkTNJ7EgO8WEUFyn",
+      "finalReason": "Empty patch: no files were modified.",
+      "issueUrl": "https://github.com/Jeffreyryan2005/LastWatch/issues/5"
+    },
+    {
+      "id": "sonar-AaKSxkUvJ7EgO8WEUFys",
+      "fingerprint": "sonar:javascript:S4036:scripts/smoke-tirion.mjs:17",
+      "kind": "sonar_issue",
+      "severity": "MINOR",
+      "title": "VULNERABILITY: Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+      "riskScore": 50,
+      "evidence": {
+        "filePath": "scripts/smoke-tirion.mjs",
+        "line": 17,
+        "rule": "javascript:S4036",
+        "sonarKey": "AaKSxkUvJ7EgO8WEUFys",
+        "summary": "MINOR VULNERABILITY (javascript:S4036) at scripts/smoke-tirion.mjs:17 — Make sure the \"PATH\" variable only contains fixed, unwriteable directories."
+      },
+      "status": "reverted",
+      "lastCompletedStep": "steward",
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedAt": "2026-12-20T11:19:51.455Z",
+          "finishedAt": "2026-12-20T11:20:47.325Z",
+          "tirionSessionId": "sess_a5ddb5f57429b0e2",
+          "exitClassification": "success",
+          "diffLines": 11,
+          "filesChanged": [
+            "scripts/smoke-tirion.mjs"
+          ],
+          "diffPreview": "diff --git a/scripts/smoke-tirion.mjs b/scripts/smoke-tirion.mjs\nindex 11b9aef..3099ba1 100644\n--- a/scripts/smoke-tirion.mjs\n+++ b/scripts/smoke-tirion.mjs\n@@ -4,6 +4,7 @@ import { join, resolve } from \"node:path\";\n import { execFileSync } from \"node:child_process\";\n import { runTirionFixWithOmega } from \"../dist/integrations/tirion.js\";\n \n+const gitBin = process.platform === \"win32\" ? \"C:\\\\Program Files\\\\Git\\\\cmd\\\\git.exe\" : \"/usr/bin/git\";\n const tirionCandidate =\n   process.env.TIRION_BIN ||\n   (process.platform === \"win32\" && process.env.LOCALAPPDATA\n@@ -14,16 +15,16 @@ const workDir = mkdtempSync(join(tmpdir(), \"lastwatch-smoke-\"));\n const runsDir = mkdtempSync(join(tmpdir(), \"lastwatch-smoke-runs-\"));\n \n try {\n-  execFileSync(\"git\", [\"init\", \"-b\", \"main\"], { cwd: workDir, stdio: \"ignore\" });\n-  execFileSync(\"git\", [\"config\", \"user.email\", \"smoke@lastwatch.local\"], { cwd: workDir, stdio: \"ignore\" });\n-  execFileSync(\"git\", [\"config\", \"user.name\", \"LastWatch Smoke\"], { cwd: workDir, stdio: \"ignore\" });\n+  execFileSync(gitBin, [\"init\", \"-b\", \"main\"], { cwd: workDir, stdio: \"ignore\" });\n+  execFileSync(gitBin, [\"config\", \"user.email\", \"smoke@lastwatch.local\"], { cwd: workDir, stdio: \"ignore\" });\n+  execFileSync(gitBin, [\"config\", \"user.name\", \"LastWatch Smoke\"], { cwd: workDir, stdio: \"ignore\" });\n   writeFileSync(\n     join(workDir, \"math.js\"),\n     \"export function add(a, b) {\\n  return a - b;\\n}\\n\",\n     \"utf8\"\n   );\n-  execFileSync(\"git\", [\"add\", \"-A\"], { cwd: workDir, stdio: \"ignore\" });\n-  execFileSync(\"git\", [\"commit\", \"-m\", \"seed buggy add()\"], { cwd: workDir, stdio: \"ignore\" });\n+  execFileSync(gitBin, [\"add\", \"-A\"], { cwd: workDir, stdio: \"ignore\" });\n+  execFileSync(gitBin, [\"commit\", \"-m\", \"seed buggy add()\"], { cwd: workDir, stdio: \"ignore\" });\n \n   console.log(`Running live Omega -> Tirion smoke test using: ${tirionCandidate}`);\n   const result = await runTirionFixWithOmega({",
+          "policyViolations": [],
+          "testPassCount": 3,
+          "testRunCount": 3,
+          "outcome": "gate_failed",
+          "reason": "SonarQube quality gate returned ERROR.",
+          "tokensUsed": 114448,
+          "durationMs": 55870,
+          "qualityGateStatus": "ERROR"
+        }
+      ],
+      "updatedAt": "2026-12-20T11:23:11.991Z",
+      "branchName": "lastwatch/sonar-AaKSxkUvJ7EgO8WEUFys",
+      "finalReason": "SonarQube quality gate returned ERROR."
+    },
+    {
+      "id": "sonar-AaKSxkUvJ7EgO8WEUFyt",
+      "fingerprint": "sonar:javascript:S4036:scripts/smoke-tirion.mjs:18",
+      "kind": "sonar_issue",
+      "severity": "MINOR",
+      "title": "VULNERABILITY: Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+      "riskScore": 50,
+      "evidence": {
+        "filePath": "scripts/smoke-tirion.mjs",
+        "line": 18,
+        "rule": "javascript:S4036",
+        "sonarKey": "AaKSxkUvJ7EgO8WEUFyt",
+        "summary": "MINOR VULNERABILITY (javascript:S4036) at scripts/smoke-tirion.mjs:18 — Make sure the \"PATH\" variable only contains fixed, unwriteable directories."
+      },
+      "status": "reverted",
+      "lastCompletedStep": "steward",
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedAt": "2026-12-20T11:23:12.595Z",
+          "finishedAt": "2026-12-20T11:24:13.573Z",
+          "tirionSessionId": "sess_f2f292de1734a0ff",
+          "exitClassification": "success",
+          "diffLines": 11,
+          "filesChanged": [
+            "scripts/smoke-tirion.mjs"
+          ],
+          "diffPreview": "diff --git a/scripts/smoke-tirion.mjs b/scripts/smoke-tirion.mjs\nindex 11b9aef..e133070 100644\n--- a/scripts/smoke-tirion.mjs\n+++ b/scripts/smoke-tirion.mjs\n@@ -10,20 +10,21 @@ const tirionCandidate =\n     ? resolve(process.env.LOCALAPPDATA, \"Programs\", \"tirion\", \"tirion.exe\")\n     : \"tirion\");\n \n+const gitBin = process.platform === \"win32\" ? \"C:\\\\Program Files\\\\Git\\\\cmd\\\\git.exe\" : \"/usr/bin/git\";\n const workDir = mkdtempSync(join(tmpdir(), \"lastwatch-smoke-\"));\n const runsDir = mkdtempSync(join(tmpdir(), \"lastwatch-smoke-runs-\"));\n \n try {\n-  execFileSync(\"git\", [\"init\", \"-b\", \"main\"], { cwd: workDir, stdio: \"ignore\" });\n-  execFileSync(\"git\", [\"config\", \"user.email\", \"smoke@lastwatch.local\"], { cwd: workDir, stdio: \"ignore\" });\n-  execFileSync(\"git\", [\"config\", \"user.name\", \"LastWatch Smoke\"], { cwd: workDir, stdio: \"ignore\" });\n+  execFileSync(gitBin, [\"init\", \"-b\", \"main\"], { cwd: workDir, stdio: \"ignore\" });\n+  execFileSync(gitBin, [\"config\", \"user.email\", \"smoke@lastwatch.local\"], { cwd: workDir, stdio: \"ignore\" });\n+  execFileSync(gitBin, [\"config\", \"user.name\", \"LastWatch Smoke\"], { cwd: workDir, stdio: \"ignore\" });\n   writeFileSync(\n     join(workDir, \"math.js\"),\n     \"export function add(a, b) {\\n  return a - b;\\n}\\n\",\n     \"utf8\"\n   );\n-  execFileSync(\"git\", [\"add\", \"-A\"], { cwd: workDir, stdio: \"ignore\" });\n-  execFileSync(\"git\", [\"commit\", \"-m\", \"seed buggy add()\"], { cwd: workDir, stdio: \"ignore\" });\n+  execFileSync(gitBin, [\"add\", \"-A\"], { cwd: workDir, stdio: \"ignore\" });\n+  execFileSync(gitBin, [\"commit\", \"-m\", \"seed buggy add()\"], { cwd: workDir, stdio: \"ignore\" });\n \n   console.log(`Running live Omega -> Tirion smoke test using: ${tirionCandidate}`);\n   const result = await runTirionFixWithOmega({",
+          "policyViolations": [],
+          "testPassCount": 3,
+          "testRunCount": 3,
+          "outcome": "gate_failed",
+          "reason": "SonarQube quality gate returned ERROR.",
+          "tokensUsed": 115754,
+          "durationMs": 60977,
+          "qualityGateStatus": "ERROR"
+        }
+      ],
+      "updatedAt": "2026-12-20T11:26:38.980Z",
+      "branchName": "lastwatch/sonar-AaKSxkUvJ7EgO8WEUFyt",
+      "finalReason": "SonarQube quality gate returned ERROR."
+    },
+    {
+      "id": "sonar-AaKSxkUvJ7EgO8WEUFyu",
+      "fingerprint": "sonar:javascript:S4036:scripts/smoke-tirion.mjs:19",
+      "kind": "sonar_issue",
+      "severity": "MINOR",
+      "title": "VULNERABILITY: Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+      "riskScore": 50,
+      "evidence": {
+        "filePath": "scripts/smoke-tirion.mjs",
+        "line": 19,
+        "rule": "javascript:S4036",
+        "sonarKey": "AaKSxkUvJ7EgO8WEUFyu",
+        "summary": "MINOR VULNERABILITY (javascript:S4036) at scripts/smoke-tirion.mjs:19 — Make sure the \"PATH\" variable only contains fixed, unwriteable directories."
+      },
+      "status": "reverted",
+      "lastCompletedStep": "steward",
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedAt": "2026-12-20T11:26:39.517Z",
+          "finishedAt": "2026-12-20T11:27:29.690Z",
+          "tirionSessionId": "sess_3a4c0f8b2c909ade",
+          "exitClassification": "success",
+          "diffLines": 11,
+          "filesChanged": [
+            "scripts/smoke-tirion.mjs"
+          ],
+          "diffPreview": "diff --git a/scripts/smoke-tirion.mjs b/scripts/smoke-tirion.mjs\nindex 11b9aef..3099ba1 100644\n--- a/scripts/smoke-tirion.mjs\n+++ b/scripts/smoke-tirion.mjs\n@@ -4,6 +4,7 @@ import { join, resolve } from \"node:path\";\n import { execFileSync } from \"node:child_process\";\n import { runTirionFixWithOmega } from \"../dist/integrations/tirion.js\";\n \n+const gitBin = process.platform === \"win32\" ? \"C:\\\\Program Files\\\\Git\\\\cmd\\\\git.exe\" : \"/usr/bin/git\";\n const tirionCandidate =\n   process.env.TIRION_BIN ||\n   (process.platform === \"win32\" && process.env.LOCALAPPDATA\n@@ -14,16 +15,16 @@ const workDir = mkdtempSync(join(tmpdir(), \"lastwatch-smoke-\"));\n const runsDir = mkdtempSync(join(tmpdir(), \"lastwatch-smoke-runs-\"));\n \n try {\n-  execFileSync(\"git\", [\"init\", \"-b\", \"main\"], { cwd: workDir, stdio: \"ignore\" });\n-  execFileSync(\"git\", [\"config\", \"user.email\", \"smoke@lastwatch.local\"], { cwd: workDir, stdio: \"ignore\" });\n-  execFileSync(\"git\", [\"config\", \"user.name\", \"LastWatch Smoke\"], { cwd: workDir, stdio: \"ignore\" });\n+  execFileSync(gitBin, [\"init\", \"-b\", \"main\"], { cwd: workDir, stdio: \"ignore\" });\n+  execFileSync(gitBin, [\"config\", \"user.email\", \"smoke@lastwatch.local\"], { cwd: workDir, stdio: \"ignore\" });\n+  execFileSync(gitBin, [\"config\", \"user.name\", \"LastWatch Smoke\"], { cwd: workDir, stdio: \"ignore\" });\n   writeFileSync(\n     join(workDir, \"math.js\"),\n     \"export function add(a, b) {\\n  return a - b;\\n}\\n\",\n     \"utf8\"\n   );\n-  execFileSync(\"git\", [\"add\", \"-A\"], { cwd: workDir, stdio: \"ignore\" });\n-  execFileSync(\"git\", [\"commit\", \"-m\", \"seed buggy add()\"], { cwd: workDir, stdio: \"ignore\" });\n+  execFileSync(gitBin, [\"add\", \"-A\"], { cwd: workDir, stdio: \"ignore\" });\n+  execFileSync(gitBin, [\"commit\", \"-m\", \"seed buggy add()\"], { cwd: workDir, stdio: \"ignore\" });\n \n   console.log(`Running live Omega -> Tirion smoke test using: ${tirionCandidate}`);\n   const result = await runTirionFixWithOmega({",
+          "policyViolations": [],
+          "testPassCount": 3,
+          "testRunCount": 3,
+          "outcome": "gate_failed",
+          "reason": "SonarQube quality gate returned ERROR.",
+          "tokensUsed": 103461,
+          "durationMs": 50173,
+          "qualityGateStatus": "ERROR"
+        }
+      ],
+      "updatedAt": "2026-12-20T11:30:15.582Z",
+      "branchName": "lastwatch/sonar-AaKSxkUvJ7EgO8WEUFyu",
+      "finalReason": "SonarQube quality gate returned ERROR."
+    },
+    {
+      "id": "sonar-AaKSxkUvJ7EgO8WEUFyv",
+      "fingerprint": "sonar:javascript:S4036:scripts/smoke-tirion.mjs:25",
+      "kind": "sonar_issue",
+      "severity": "MINOR",
+      "title": "VULNERABILITY: Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+      "riskScore": 50,
+      "evidence": {
+        "filePath": "scripts/smoke-tirion.mjs",
+        "line": 25,
+        "rule": "javascript:S4036",
+        "sonarKey": "AaKSxkUvJ7EgO8WEUFyv",
+        "summary": "MINOR VULNERABILITY (javascript:S4036) at scripts/smoke-tirion.mjs:25 — Make sure the \"PATH\" variable only contains fixed, unwriteable directories."
+      },
+      "status": "reverted",
+      "lastCompletedStep": "steward",
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedAt": "2026-12-20T11:30:16.465Z",
+          "finishedAt": "2026-12-20T11:31:14.758Z",
+          "tirionSessionId": "sess_b82192c6ab7b10fa",
+          "exitClassification": "success",
+          "diffLines": 11,
+          "filesChanged": [
+            "scripts/smoke-tirion.mjs"
+          ],
+          "diffPreview": "diff --git a/scripts/smoke-tirion.mjs b/scripts/smoke-tirion.mjs\nindex 11b9aef..3099ba1 100644\n--- a/scripts/smoke-tirion.mjs\n+++ b/scripts/smoke-tirion.mjs\n@@ -4,6 +4,7 @@ import { join, resolve } from \"node:path\";\n import { execFileSync } from \"node:child_process\";\n import { runTirionFixWithOmega } from \"../dist/integrations/tirion.js\";\n \n+const gitBin = process.platform === \"win32\" ? \"C:\\\\Program Files\\\\Git\\\\cmd\\\\git.exe\" : \"/usr/bin/git\";\n const tirionCandidate =\n   process.env.TIRION_BIN ||\n   (process.platform === \"win32\" && process.env.LOCALAPPDATA\n@@ -14,16 +15,16 @@ const workDir = mkdtempSync(join(tmpdir(), \"lastwatch-smoke-\"));\n const runsDir = mkdtempSync(join(tmpdir(), \"lastwatch-smoke-runs-\"));\n \n try {\n-  execFileSync(\"git\", [\"init\", \"-b\", \"main\"], { cwd: workDir, stdio: \"ignore\" });\n-  execFileSync(\"git\", [\"config\", \"user.email\", \"smoke@lastwatch.local\"], { cwd: workDir, stdio: \"ignore\" });\n-  execFileSync(\"git\", [\"config\", \"user.name\", \"LastWatch Smoke\"], { cwd: workDir, stdio: \"ignore\" });\n+  execFileSync(gitBin, [\"init\", \"-b\", \"main\"], { cwd: workDir, stdio: \"ignore\" });\n+  execFileSync(gitBin, [\"config\", \"user.email\", \"smoke@lastwatch.local\"], { cwd: workDir, stdio: \"ignore\" });\n+  execFileSync(gitBin, [\"config\", \"user.name\", \"LastWatch Smoke\"], { cwd: workDir, stdio: \"ignore\" });\n   writeFileSync(\n     join(workDir, \"math.js\"),\n     \"export function add(a, b) {\\n  return a - b;\\n}\\n\",\n     \"utf8\"\n   );\n-  execFileSync(\"git\", [\"add\", \"-A\"], { cwd: workDir, stdio: \"ignore\" });\n-  execFileSync(\"git\", [\"commit\", \"-m\", \"seed buggy add()\"], { cwd: workDir, stdio: \"ignore\" });\n+  execFileSync(gitBin, [\"add\", \"-A\"], { cwd: workDir, stdio: \"ignore\" });\n+  execFileSync(gitBin, [\"commit\", \"-m\", \"seed buggy add()\"], { cwd: workDir, stdio: \"ignore\" });\n \n   console.log(`Running live Omega -> Tirion smoke test using: ${tirionCandidate}`);\n   const result = await runTirionFixWithOmega({",
+          "policyViolations": [],
+          "testPassCount": 3,
+          "testRunCount": 3,
+          "outcome": "gate_failed",
+          "reason": "SonarQube quality gate returned ERROR.",
+          "tokensUsed": 98728,
+          "durationMs": 58293,
+          "qualityGateStatus": "ERROR"
+        }
+      ],
+      "updatedAt": "2026-12-20T11:33:44.419Z",
+      "branchName": "lastwatch/sonar-AaKSxkUvJ7EgO8WEUFyv",
+      "finalReason": "SonarQube quality gate returned ERROR."
+    },
+    {
+      "id": "sonar-AaKSxkUvJ7EgO8WEUFyw",
+      "fingerprint": "sonar:javascript:S4036:scripts/smoke-tirion.mjs:26",
+      "kind": "sonar_issue",
+      "severity": "MINOR",
+      "title": "VULNERABILITY: Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+      "riskScore": 50,
+      "evidence": {
+        "filePath": "scripts/smoke-tirion.mjs",
+        "line": 26,
+        "rule": "javascript:S4036",
+        "sonarKey": "AaKSxkUvJ7EgO8WEUFyw",
+        "summary": "MINOR VULNERABILITY (javascript:S4036) at scripts/smoke-tirion.mjs:26 — Make sure the \"PATH\" variable only contains fixed, unwriteable directories."
+      },
+      "status": "reverted",
+      "lastCompletedStep": "steward",
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedAt": "2026-12-20T11:33:45.089Z",
+          "finishedAt": "2026-12-20T11:34:34.907Z",
+          "tirionSessionId": "sess_e1d101f9d30d0c17",
+          "exitClassification": "success",
+          "diffLines": 11,
+          "filesChanged": [
+            "scripts/smoke-tirion.mjs"
+          ],
+          "diffPreview": "diff --git a/scripts/smoke-tirion.mjs b/scripts/smoke-tirion.mjs\nindex 11b9aef..4e6d13e 100644\n--- a/scripts/smoke-tirion.mjs\n+++ b/scripts/smoke-tirion.mjs\n@@ -4,6 +4,7 @@ import { join, resolve } from \"node:path\";\n import { execFileSync } from \"node:child_process\";\n import { runTirionFixWithOmega } from \"../dist/integrations/tirion.js\";\n \n+const gitBin = process.platform === \"win32\" ? \"C:/Program Files/Git/cmd/git.exe\" : \"/usr/bin/git\";\n const tirionCandidate =\n   process.env.TIRION_BIN ||\n   (process.platform === \"win32\" && process.env.LOCALAPPDATA\n@@ -14,16 +15,16 @@ const workDir = mkdtempSync(join(tmpdir(), \"lastwatch-smoke-\"));\n const runsDir = mkdtempSync(join(tmpdir(), \"lastwatch-smoke-runs-\"));\n \n try {\n-  execFileSync(\"git\", [\"init\", \"-b\", \"main\"], { cwd: workDir, stdio: \"ignore\" });\n-  execFileSync(\"git\", [\"config\", \"user.email\", \"smoke@lastwatch.local\"], { cwd: workDir, stdio: \"ignore\" });\n-  execFileSync(\"git\", [\"config\", \"user.name\", \"LastWatch Smoke\"], { cwd: workDir, stdio: \"ignore\" });\n+  execFileSync(gitBin, [\"init\", \"-b\", \"main\"], { cwd: workDir, stdio: \"ignore\" });\n+  execFileSync(gitBin, [\"config\", \"user.email\", \"smoke@lastwatch.local\"], { cwd: workDir, stdio: \"ignore\" });\n+  execFileSync(gitBin, [\"config\", \"user.name\", \"LastWatch Smoke\"], { cwd: workDir, stdio: \"ignore\" });\n   writeFileSync(\n     join(workDir, \"math.js\"),\n     \"export function add(a, b) {\\n  return a - b;\\n}\\n\",\n     \"utf8\"\n   );\n-  execFileSync(\"git\", [\"add\", \"-A\"], { cwd: workDir, stdio: \"ignore\" });\n-  execFileSync(\"git\", [\"commit\", \"-m\", \"seed buggy add()\"], { cwd: workDir, stdio: \"ignore\" });\n+  execFileSync(gitBin, [\"add\", \"-A\"], { cwd: workDir, stdio: \"ignore\" });\n+  execFileSync(gitBin, [\"commit\", \"-m\", \"seed buggy add()\"], { cwd: workDir, stdio: \"ignore\" });\n \n   console.log(`Running live Omega -> Tirion smoke test using: ${tirionCandidate}`);\n   const result = await runTirionFixWithOmega({",
+          "policyViolations": [],
+          "testPassCount": 3,
+          "testRunCount": 3,
+          "outcome": "gate_failed",
+          "reason": "SonarQube quality gate returned ERROR.",
+          "tokensUsed": 80703,
+          "durationMs": 49818,
+          "qualityGateStatus": "ERROR"
+        }
+      ],
+      "updatedAt": "2026-12-20T11:37:03.907Z",
+      "branchName": "lastwatch/sonar-AaKSxkUvJ7EgO8WEUFyw",
+      "finalReason": "SonarQube quality gate returned ERROR."
+    },
+    {
+      "id": "sonar-AaKSxkUrJ7EgO8WEUFyr",
+      "fingerprint": "sonar:typescript:S8786:src/config.ts:124",
+      "kind": "sonar_issue",
+      "severity": "MAJOR",
+      "title": "CODE_SMELL: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "riskScore": 60,
+      "evidence": {
+        "filePath": "src/config.ts",
+        "line": 124,
+        "rule": "typescript:S8786",
+        "sonarKey": "AaKSxkUrJ7EgO8WEUFyr",
+        "summary": "MAJOR CODE_SMELL (typescript:S8786) at src/config.ts:124 — Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking."
+      },
+      "status": "reverted",
+      "lastCompletedStep": "steward",
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedAt": "2026-12-20T11:04:10.157Z",
+          "finishedAt": "2026-12-20T11:06:42.590Z",
+          "tirionSessionId": "sess_029a076084d797cc",
+          "exitClassification": "success",
+          "diffLines": 5,
+          "filesChanged": [
+            "src/config.ts"
+          ],
+          "diffPreview": "diff --git a/src/config.ts b/src/config.ts\nindex 8ed2ebb..25d674c 100644\n--- a/src/config.ts\n+++ b/src/config.ts\n@@ -118,10 +118,13 @@ function resolveDefaultTirionBin(): string {\n \n export function loadEnvConfig(): EnvConfig {\n   loadDotEnv();\n+  const host = optionalEnv(\"SONAR_HOST_URL\") ?? \"https://sonarcloud.io\";\n+  let end = host.length;\n+  while (end > 0 && host[end - 1] === \"/\") end--;\n   return {\n     omegaModel: optionalEnv(\"OMEGA_MODEL\") ?? \"openai:gpt-4.1-mini\",\n     tirionBin: resolveDefaultTirionBin(),\n-    sonarHostUrl: (optionalEnv(\"SONAR_HOST_URL\") ?? \"https://sonarcloud.io\").replace(/\\/+$/u, \"\"),\n+    sonarHostUrl: host.slice(0, end),\n     sonarToken: optionalEnv(\"SONAR_TOKEN\"),\n     sonarOrganization: optionalEnv(\"SONAR_ORGANIZATION\"),\n     sonarProjectKey: optionalEnv(\"SONAR_PROJECT_KEY\"),",
+          "policyViolations": [],
+          "testPassCount": 3,
+          "testRunCount": 3,
+          "outcome": "gate_failed",
+          "reason": "SonarQube quality gate returned ERROR.",
+          "tokensUsed": 157477,
+          "durationMs": 152433,
+          "qualityGateStatus": "ERROR"
+        }
+      ],
+      "updatedAt": "2026-12-20T11:10:10.899Z",
+      "branchName": "lastwatch/sonar-AaKSxkUrJ7EgO8WEUFyr",
+      "finalReason": "SonarQube quality gate returned ERROR."
+    },
+    {
+      "id": "sonar-AaKSxkUoJ7EgO8WEUFyq",
+      "fingerprint": "sonar:typescript:S4036:src/integrations/git-worktree.ts:12",
+      "kind": "sonar_issue",
+      "severity": "MINOR",
+      "title": "VULNERABILITY: Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+      "riskScore": 50,
+      "evidence": {
+        "filePath": "src/integrations/git-worktree.ts",
+        "line": 12,
+        "rule": "typescript:S4036",
+        "sonarKey": "AaKSxkUoJ7EgO8WEUFyq",
+        "summary": "MINOR VULNERABILITY (typescript:S4036) at src/integrations/git-worktree.ts:12 — Make sure the \"PATH\" variable only contains fixed, unwriteable directories."
+      },
+      "status": "reverted",
+      "lastCompletedStep": "steward",
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedAt": "2026-12-20T12:08:15.744Z",
+          "finishedAt": "2026-12-20T12:10:32.151Z",
+          "tirionSessionId": "sess_0a8f2b97cefb468c",
+          "exitClassification": "success",
+          "diffLines": 6,
+          "filesChanged": [
+            "src/integrations/git-worktree.ts"
+          ],
+          "diffPreview": "diff --git a/src/integrations/git-worktree.ts b/src/integrations/git-worktree.ts\nindex 10c0baf..bd7f502 100644\n--- a/src/integrations/git-worktree.ts\n+++ b/src/integrations/git-worktree.ts\n@@ -9,8 +9,12 @@ export interface GitDiffSummary {\n }\n \n function git(repoPath: string, args: string[]): string {\n-  return execFileSync(\"git\", args, {\n+  const windows = process.platform === \"win32\";\n+  const executable = windows ? \"C:\\\\Program Files\\\\Git\\\\cmd\\\\git.exe\" : \"/usr/bin/git\";\n+  const path = windows ? \"C:\\\\Program Files\\\\Git\\\\cmd;C:\\\\Windows\\\\System32\" : \"/usr/bin:/bin\";\n+  return execFileSync(executable, args, {\n     cwd: repoPath,\n+    env: { ...process.env, PATH: path },\n     encoding: \"utf8\",\n     stdio: [\"ignore\", \"pipe\", \"pipe\"],\n     maxBuffer: 10 * 1024 * 1024",
+          "policyViolations": [],
+          "testPassCount": 3,
+          "testRunCount": 3,
+          "outcome": "gate_failed",
+          "reason": "SonarQube quality gate returned ERROR.",
+          "tokensUsed": 154669,
+          "durationMs": 136407,
+          "qualityGateStatus": "ERROR"
+        }
+      ],
+      "updatedAt": "2026-12-20T12:12:51.042Z",
+      "branchName": "lastwatch/sonar-AaKSxkUoJ7EgO8WEUFyq",
+      "finalReason": "SonarQube quality gate returned ERROR."
+    },
+    {
+      "id": "sonar-AaKSxkUmJ7EgO8WEUFyo",
+      "fingerprint": "sonar:typescript:S8786:src/integrations/tests.ts:74",
+      "kind": "sonar_issue",
+      "severity": "MAJOR",
+      "title": "CODE_SMELL: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "riskScore": 60,
+      "evidence": {
+        "filePath": "src/integrations/tests.ts",
+        "line": 74,
+        "rule": "typescript:S8786",
+        "sonarKey": "AaKSxkUmJ7EgO8WEUFyo",
+        "summary": "MAJOR CODE_SMELL (typescript:S8786) at src/integrations/tests.ts:74 — Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking."
+      },
+      "status": "reverted",
+      "lastCompletedStep": "steward",
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedAt": "2026-12-20T11:10:11.450Z",
+          "finishedAt": "2026-12-20T11:12:34.493Z",
+          "tirionSessionId": "sess_fe31fd4ee8ed950a",
+          "exitClassification": "success",
+          "diffLines": 2,
+          "filesChanged": [
+            "src/integrations/tests.ts"
+          ],
+          "diffPreview": "diff --git a/src/integrations/tests.ts b/src/integrations/tests.ts\nindex 17a263f..309ac74 100644\n--- a/src/integrations/tests.ts\n+++ b/src/integrations/tests.ts\n@@ -71,7 +71,7 @@ export function extractFailedTestNames(output: string): string[] {\n   const names = new Set<string>();\n   for (const rawLine of output.split(/\\r?\\n/u)) {\n     const line = rawLine.trim();\n-    const vitestMatch = /^(?:FAIL|×|✕)\\s+(.+)$/u.exec(line);\n+    const vitestMatch = /^(?:FAIL|×|✕)\\s+(\\S.*)$/u.exec(line);\n     if (vitestMatch?.[1]) {\n       names.add(vitestMatch[1].trim().slice(0, 140));\n       continue;",
+          "policyViolations": [],
+          "testPassCount": 3,
+          "testRunCount": 3,
+          "outcome": "gate_failed",
+          "reason": "SonarQube quality gate returned ERROR.",
+          "tokensUsed": 139929,
+          "durationMs": 143043,
+          "qualityGateStatus": "ERROR"
+        }
+      ],
+      "updatedAt": "2026-12-20T11:15:06.216Z",
+      "branchName": "lastwatch/sonar-AaKSxkUmJ7EgO8WEUFyo",
+      "finalReason": "SonarQube quality gate returned ERROR."
+    },
+    {
+      "id": "sonar-AaKSxkUmJ7EgO8WEUFyp",
+      "fingerprint": "sonar:typescript:S8786:src/integrations/tests.ts:79",
+      "kind": "sonar_issue",
+      "severity": "MAJOR",
+      "title": "CODE_SMELL: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "riskScore": 60,
+      "evidence": {
+        "filePath": "src/integrations/tests.ts",
+        "line": 79,
+        "rule": "typescript:S8786",
+        "sonarKey": "AaKSxkUmJ7EgO8WEUFyp",
+        "summary": "MAJOR CODE_SMELL (typescript:S8786) at src/integrations/tests.ts:79 — Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking."
+      },
+      "status": "reverted",
+      "lastCompletedStep": "steward",
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedAt": "2026-12-20T11:15:06.831Z",
+          "finishedAt": "2026-12-20T11:17:23.702Z",
+          "tirionSessionId": "sess_c41960f6f154abc9",
+          "exitClassification": "success",
+          "diffLines": 2,
+          "filesChanged": [
+            "src/integrations/tests.ts"
+          ],
+          "diffPreview": "diff --git a/src/integrations/tests.ts b/src/integrations/tests.ts\nindex 17a263f..2f76e83 100644\n--- a/src/integrations/tests.ts\n+++ b/src/integrations/tests.ts\n@@ -76,7 +76,7 @@ export function extractFailedTestNames(output: string): string[] {\n       names.add(vitestMatch[1].trim().slice(0, 140));\n       continue;\n     }\n-    const nodeTestMatch = /^not ok \\d+\\s+-\\s+(.+)$/u.exec(line);\n+    const nodeTestMatch = /^not ok \\d+\\s+-\\s+(\\S.*)$/u.exec(line);\n     if (nodeTestMatch?.[1]) {\n       names.add(nodeTestMatch[1].trim().slice(0, 140));\n     }",
+          "policyViolations": [],
+          "testPassCount": 3,
+          "testRunCount": 3,
+          "outcome": "gate_failed",
+          "reason": "SonarQube quality gate returned ERROR.",
+          "tokensUsed": 138363,
+          "durationMs": 136871,
+          "qualityGateStatus": "ERROR"
+        }
+      ],
+      "updatedAt": "2026-12-20T11:19:50.860Z",
+      "branchName": "lastwatch/sonar-AaKSxkUmJ7EgO8WEUFyp",
+      "finalReason": "SonarQube quality gate returned ERROR."
+    }
+  ],
+  "crashesRecovered": [],
+  "journal": {
+    "cycle:1:scout": {
+      "completedAt": "2026-12-20T11:03:24.888Z",
+      "summary": "Discovered 11 candidate(s) (11 sonar, 0 audit, 0 flaky)."
+    },
+    "item:sonar-AaKSxkTNJ7EgO8WEUFym:mechanic": {
+      "completedAt": "2026-12-20T11:03:48.709Z",
+      "summary": "Empty patch: no files were modified."
+    },
+    "item:sonar-AaKSxkTNJ7EgO8WEUFym:gatekeeper": {
+      "completedAt": "2026-12-20T11:03:48.722Z",
+      "summary": "Skipped verification due to mechanic/policy failure."
+    },
+    "item:sonar-AaKSxkTNJ7EgO8WEUFym:done": {
+      "completedAt": "2026-12-20T11:03:49.929Z",
+      "summary": "Empty patch: no files were modified."
+    },
+    "item:sonar-AaKSxkTNJ7EgO8WEUFyn:mechanic": {
+      "completedAt": "2026-12-20T11:04:08.681Z",
+      "summary": "Empty patch: no files were modified."
+    },
+    "item:sonar-AaKSxkTNJ7EgO8WEUFyn:gatekeeper": {
+      "completedAt": "2026-12-20T11:04:08.692Z",
+      "summary": "Skipped verification due to mechanic/policy failure."
+    },
+    "item:sonar-AaKSxkTNJ7EgO8WEUFyn:done": {
+      "completedAt": "2026-12-20T11:04:09.701Z",
+      "summary": "Empty patch: no files were modified."
+    },
+    "item:sonar-AaKSxkUrJ7EgO8WEUFyr:mechanic": {
+      "completedAt": "2026-12-20T11:06:42.594Z",
+      "summary": "Drafted patch passed policy guardrails."
+    },
+    "item:sonar-AaKSxkUrJ7EgO8WEUFyr:gatekeeper": {
+      "completedAt": "2026-12-20T11:10:10.502Z",
+      "summary": "SonarQube quality gate returned ERROR."
+    },
+    "item:sonar-AaKSxkUrJ7EgO8WEUFyr:done": {
+      "completedAt": "2026-12-20T11:10:10.902Z",
+      "summary": "SonarQube quality gate returned ERROR."
+    },
+    "item:sonar-AaKSxkUmJ7EgO8WEUFyo:mechanic": {
+      "completedAt": "2026-12-20T11:12:34.497Z",
+      "summary": "Drafted patch passed policy guardrails."
+    },
+    "item:sonar-AaKSxkUmJ7EgO8WEUFyo:gatekeeper": {
+      "completedAt": "2026-12-20T11:15:05.887Z",
+      "summary": "SonarQube quality gate returned ERROR."
+    },
+    "item:sonar-AaKSxkUmJ7EgO8WEUFyo:done": {
+      "completedAt": "2026-12-20T11:15:06.220Z",
+      "summary": "SonarQube quality gate returned ERROR."
+    },
+    "item:sonar-AaKSxkUmJ7EgO8WEUFyp:mechanic": {
+      "completedAt": "2026-12-20T11:17:23.708Z",
+      "summary": "Drafted patch passed policy guardrails."
+    },
+    "item:sonar-AaKSxkUmJ7EgO8WEUFyp:gatekeeper": {
+      "completedAt": "2026-12-20T11:19:50.544Z",
+      "summary": "SonarQube quality gate returned ERROR."
+    },
+    "item:sonar-AaKSxkUmJ7EgO8WEUFyp:done": {
+      "completedAt": "2026-12-20T11:19:50.864Z",
+      "summary": "SonarQube quality gate returned ERROR."
+    },
+    "item:sonar-AaKSxkUvJ7EgO8WEUFys:mechanic": {
+      "completedAt": "2026-12-20T11:20:47.330Z",
+      "summary": "Drafted patch passed policy guardrails."
+    },
+    "item:sonar-AaKSxkUvJ7EgO8WEUFys:gatekeeper": {
+      "completedAt": "2026-12-20T11:23:11.561Z",
+      "summary": "SonarQube quality gate returned ERROR."
+    },
+    "item:sonar-AaKSxkUvJ7EgO8WEUFys:done": {
+      "completedAt": "2026-12-20T11:23:11.996Z",
+      "summary": "SonarQube quality gate returned ERROR."
+    },
+    "item:sonar-AaKSxkUvJ7EgO8WEUFyt:mechanic": {
+      "completedAt": "2026-12-20T11:24:13.576Z",
+      "summary": "Drafted patch passed policy guardrails."
+    },
+    "item:sonar-AaKSxkUvJ7EgO8WEUFyt:gatekeeper": {
+      "completedAt": "2026-12-20T11:26:38.661Z",
+      "summary": "SonarQube quality gate returned ERROR."
+    },
+    "item:sonar-AaKSxkUvJ7EgO8WEUFyt:done": {
+      "completedAt": "2026-12-20T11:26:38.985Z",
+      "summary": "SonarQube quality gate returned ERROR."
+    },
+    "item:sonar-AaKSxkUvJ7EgO8WEUFyu:mechanic": {
+      "completedAt": "2026-12-20T11:27:29.703Z",
+      "summary": "Drafted patch passed policy guardrails."
+    },
+    "item:sonar-AaKSxkUvJ7EgO8WEUFyu:gatekeeper": {
+      "completedAt": "2026-12-20T11:30:14.879Z",
+      "summary": "SonarQube quality gate returned ERROR."
+    },
+    "item:sonar-AaKSxkUvJ7EgO8WEUFyu:done": {
+      "completedAt": "2026-12-20T11:30:15.589Z",
+      "summary": "SonarQube quality gate returned ERROR."
+    },
+    "item:sonar-AaKSxkUvJ7EgO8WEUFyv:mechanic": {
+      "completedAt": "2026-12-20T11:31:14.762Z",
+      "summary": "Drafted patch passed policy guardrails."
+    },
+    "item:sonar-AaKSxkUvJ7EgO8WEUFyv:gatekeeper": {
+      "completedAt": "2026-12-20T11:33:43.937Z",
+      "summary": "SonarQube quality gate returned ERROR."
+    },
+    "item:sonar-AaKSxkUvJ7EgO8WEUFyv:done": {
+      "completedAt": "2026-12-20T11:33:44.426Z",
+      "summary": "SonarQube quality gate returned ERROR."
+    },
+    "item:sonar-AaKSxkUvJ7EgO8WEUFyw:mechanic": {
+      "completedAt": "2026-12-20T11:34:34.911Z",
+      "summary": "Drafted patch passed policy guardrails."
+    },
+    "item:sonar-AaKSxkUvJ7EgO8WEUFyw:gatekeeper": {
+      "completedAt": "2026-12-20T11:37:03.571Z",
+      "summary": "SonarQube quality gate returned ERROR."
+    },
+    "item:sonar-AaKSxkUvJ7EgO8WEUFyw:done": {
+      "completedAt": "2026-12-20T11:37:03.911Z",
+      "summary": "SonarQube quality gate returned ERROR."
+    },
+    "cycle:2:scout": {
+      "completedAt": "2026-12-20T12:08:15.185Z",
+      "summary": "Discovered 11 candidate(s) (11 sonar, 0 audit, 0 flaky)."
+    },
+    "item:sonar-AaKSxkUoJ7EgO8WEUFyq:mechanic": {
+      "completedAt": "2026-12-20T12:10:32.155Z",
+      "summary": "Drafted patch passed policy guardrails."
+    },
+    "item:sonar-AaKSxkUoJ7EgO8WEUFyq:gatekeeper": {
+      "completedAt": "2026-12-20T12:12:50.686Z",
+      "summary": "SonarQube quality gate returned ERROR."
+    },
+    "item:sonar-AaKSxkUoJ7EgO8WEUFyq:done": {
+      "completedAt": "2026-12-20T12:12:51.046Z",
+      "summary": "SonarQube quality gate returned ERROR."
+    },
+    "cycle:3:scout": {
+      "completedAt": "2026-12-20T12:44:01.332Z",
+      "summary": "Discovered 11 candidate(s) (11 sonar, 0 audit, 0 flaky)."
+    },
+    "cycle:4:scout": {
+      "completedAt": "2026-12-20T13:15:59.310Z",
+      "summary": "Discovered 11 candidate(s) (11 sonar, 0 audit, 0 flaky)."
+    },
+    "cycle:5:scout": {
+      "completedAt": "2026-12-20T13:47:14.036Z",
+      "summary": "Discovered 11 candidate(s) (11 sonar, 0 audit, 0 flaky)."
+    },
+    "cycle:6:scout": {
+      "completedAt": "2026-12-20T14:18:22.634Z",
+      "summary": "Discovered 11 candidate(s) (11 sonar, 0 audit, 0 flaky)."
+    },
+    "cycle:7:scout": {
+      "completedAt": "2026-12-20T14:49:34.866Z",
+      "summary": "Discovered 11 candidate(s) (11 sonar, 0 audit, 0 flaky)."
+    },
+    "cycle:8:scout": {
+      "completedAt": "2026-12-20T15:20:46.037Z",
+      "summary": "Discovered 11 candidate(s) (11 sonar, 0 audit, 0 flaky)."
+    },
+    "cycle:9:scout": {
+      "completedAt": "2026-12-20T15:51:54.200Z",
+      "summary": "Discovered 11 candidate(s) (11 sonar, 0 audit, 0 flaky)."
+    },
+    "cycle:10:scout": {
+      "completedAt": "2026-12-20T16:23:07.346Z",
+      "summary": "Discovered 11 candidate(s) (11 sonar, 0 audit, 0 flaky)."
+    },
+    "cycle:11:scout": {
+      "completedAt": "2026-12-20T16:54:21.344Z",
+      "summary": "Discovered 11 candidate(s) (11 sonar, 0 audit, 0 flaky)."
+    },
+    "cycle:12:scout": {
+      "completedAt": "2026-12-20T17:25:42.880Z",
+      "summary": "Discovered 11 candidate(s) (11 sonar, 0 audit, 0 flaky)."
+    },
+    "cycle:13:scout": {
+      "completedAt": "2026-12-20T17:56:54.654Z",
+      "summary": "Discovered 11 candidate(s) (11 sonar, 0 audit, 0 flaky)."
+    },
+    "cycle:14:scout": {
+      "completedAt": "2026-12-20T18:28:07.734Z",
+      "summary": "Discovered 11 candidate(s) (11 sonar, 0 audit, 0 flaky)."
+    },
+    "cycle:15:scout": {
+      "completedAt": "2026-12-20T18:59:20.433Z",
+      "summary": "Discovered 11 candidate(s) (11 sonar, 0 audit, 0 flaky)."
+    },
+    "cycle:16:scout": {
+      "completedAt": "2026-12-20T19:02:35.066Z",
+      "summary": "Discovered 11 candidate(s) (11 sonar, 0 audit, 0 flaky)."
+    }
+  },
+  "totalTirionCalls": 11,
+  "totalTokensUsed": 1148933,
+  "baselineGate": {
+    "checkedAt": "2026-12-20T11:01:23.330Z",
+    "status": "OK",
+    "openIssues": 11,
+    "blockerCount": 0,
+    "criticalCount": 0,
+    "bugs": 0,
+    "vulnerabilities": 8,
+    "codeSmells": 3,
+    "conditions": [
+      {
+        "metricKey": "new_reliability_rating",
+        "status": "OK",
+        "actualValue": "1",
+        "errorThreshold": "1"
+      },
+      {
+        "metricKey": "new_security_rating",
+        "status": "OK",
+        "actualValue": "1",
+        "errorThreshold": "1"
+      },
+      {
+        "metricKey": "new_maintainability_rating",
+        "status": "OK",
+        "actualValue": "1",
+        "errorThreshold": "1"
+      },
+      {
+        "metricKey": "new_duplicated_lines_density",
+        "status": "OK",
+        "actualValue": "0.0",
+        "errorThreshold": "3"
+      },
+      {
+        "metricKey": "new_security_hotspots_reviewed",
+        "status": "OK",
+        "actualValue": "100.0",
+        "errorThreshold": "100"
+      }
+    ]
+  },
+  "latestGate": {
+    "checkedAt": "2026-12-20T19:02:35.079Z",
+    "status": "OK",
+    "openIssues": 11,
+    "blockerCount": 0,
+    "criticalCount": 0,
+    "bugs": 0,
+    "vulnerabilities": 8,
+    "codeSmells": 3,
+    "conditions": [
+      {
+        "metricKey": "new_reliability_rating",
+        "status": "OK",
+        "actualValue": "1",
+        "errorThreshold": "1"
+      },
+      {
+        "metricKey": "new_security_rating",
+        "status": "OK",
+        "actualValue": "1",
+        "errorThreshold": "1"
+      },
+      {
+        "metricKey": "new_maintainability_rating",
+        "status": "OK",
+        "actualValue": "1",
+        "errorThreshold": "1"
+      },
+      {
+        "metricKey": "new_duplicated_lines_density",
+        "status": "OK",
+        "actualValue": "0.0",
+        "errorThreshold": "3"
+      },
+      {
+        "metricKey": "new_security_hotspots_reviewed",
+        "status": "OK",
+        "actualValue": "100.0",
+        "errorThreshold": "100"
+      }
+    ]
+  },
+  "finishedAt": "2026-12-20T19:02:35.709Z"
+}

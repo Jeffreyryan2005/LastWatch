@@ -1,0 +1,3 @@
+{
+  "content": "**LastWatch morning handover — `shift-2026-12-20t1101z`**\n8h 1m shift complete: 0 clean fix(es) ready, 11 self-reverted, 0 left for a human.\nFixed: 0 | Reverted: 11 | Needs human: 0 | SonarQube: OK | Tirion tokens: 11,48,933\n\n**What I refused or broke (honest log):**\n- [reverted] VULNERABILITY: Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation. — Empty patch: no files were modified.\n- [reverted] VULNERABILITY: Use full commit SHA hash for this dependency. — Empty patch: no files were modified.\n- [reverted] VULNERABILITY: Make sure the \"PATH\" variable only contains fixed, unwriteable directories. — SonarQube quality gate returned ERROR."
+}

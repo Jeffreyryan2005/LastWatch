@@ -1,0 +1,237 @@
+{
+  "workflowRunId": "workflow_run_357184b8-eef5-4207-86ac-642d29413942",
+  "checkpoint": {
+    "id": "workflow_checkpoint_699842ab-0624-41e3-aca1-29a336bcf237",
+    "phase": "finished",
+    "superstep": 4,
+    "createdAt": "2026-12-20T11:19:50.874Z",
+    "completedNodeIds": [
+      "input",
+      "mechanic",
+      "gatekeeper",
+      "steward",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "mechanic",
+      "gatekeeper",
+      "steward",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-mechanic",
+      "mechanic-gatekeeper",
+      "gatekeeper-steward",
+      "steward-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "itemId": "sonar-AaKSxkUmJ7EgO8WEUFyp"
+      },
+      "nodes": {
+        "input": {
+          "itemId": "sonar-AaKSxkUmJ7EgO8WEUFyp"
+        },
+        "mechanic": {
+          "id": "tool_call_1e04f950-cd7b-4aa1-a817-9c4ae746a453",
+          "name": "lastwatch_mechanic",
+          "ok": true,
+          "content": {
+            "outcome": "passed",
+            "worktreePath": "C:\\Users\\user\\Desktop\\Night shift\\.lastwatch\\worktrees\\lastwatch-sonar-AaKSxkUmJ7EgO8WEUFyp"
+          },
+          "metadata": {
+            "durationMs": 137472
+          }
+        },
+        "gatekeeper": {
+          "id": "tool_call_8b42e167-23be-4901-99c5-5d0a107cc58e",
+          "name": "lastwatch_gatekeeper",
+          "ok": true,
+          "content": {
+            "passed": false,
+            "reason": "SonarQube quality gate returned ERROR."
+          },
+          "metadata": {
+            "durationMs": 146833
+          }
+        },
+        "steward": {
+          "id": "tool_call_f617e8ff-bbc2-47a1-b32c-e0e073668ddc",
+          "name": "lastwatch_steward",
+          "ok": true,
+          "content": {
+            "status": "reverted",
+            "reason": "SonarQube quality gate returned ERROR."
+          },
+          "metadata": {
+            "durationMs": 317
+          }
+        },
+        "final": {
+          "status": "reverted",
+          "reason": "SonarQube quality gate returned ERROR."
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-20T11:15:06.235Z",
+          "endedAt": "2026-12-20T11:15:06.236Z",
+          "input": {
+            "itemId": "sonar-AaKSxkUmJ7EgO8WEUFyp"
+          },
+          "output": {
+            "itemId": "sonar-AaKSxkUmJ7EgO8WEUFyp"
+          }
+        },
+        {
+          "nodeId": "mechanic",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-20T11:15:06.238Z",
+          "endedAt": "2026-12-20T11:17:23.711Z",
+          "input": {
+            "itemId": "sonar-AaKSxkUmJ7EgO8WEUFyp"
+          },
+          "output": {
+            "id": "tool_call_1e04f950-cd7b-4aa1-a817-9c4ae746a453",
+            "name": "lastwatch_mechanic",
+            "ok": true,
+            "content": {
+              "outcome": "passed",
+              "worktreePath": "C:\\Users\\user\\Desktop\\Night shift\\.lastwatch\\worktrees\\lastwatch-sonar-AaKSxkUmJ7EgO8WEUFyp"
+            },
+            "metadata": {
+              "durationMs": 137472
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_1e04f950-cd7b-4aa1-a817-9c4ae746a453",
+            "name": "lastwatch_mechanic",
+            "ok": true,
+            "content": {
+              "outcome": "passed",
+              "worktreePath": "C:\\Users\\user\\Desktop\\Night shift\\.lastwatch\\worktrees\\lastwatch-sonar-AaKSxkUmJ7EgO8WEUFyp"
+            },
+            "metadata": {
+              "durationMs": 137472
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "gatekeeper",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-20T11:17:23.714Z",
+          "endedAt": "2026-12-20T11:19:50.547Z",
+          "input": {
+            "id": "tool_call_1e04f950-cd7b-4aa1-a817-9c4ae746a453",
+            "name": "lastwatch_mechanic",
+            "ok": true,
+            "content": {
+              "outcome": "passed",
+              "worktreePath": "C:\\Users\\user\\Desktop\\Night shift\\.lastwatch\\worktrees\\lastwatch-sonar-AaKSxkUmJ7EgO8WEUFyp"
+            },
+            "metadata": {
+              "durationMs": 137472
+            }
+          },
+          "output": {
+            "id": "tool_call_8b42e167-23be-4901-99c5-5d0a107cc58e",
+            "name": "lastwatch_gatekeeper",
+            "ok": true,
+            "content": {
+              "passed": false,
+              "reason": "SonarQube quality gate returned ERROR."
+            },
+            "metadata": {
+              "durationMs": 146833
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_8b42e167-23be-4901-99c5-5d0a107cc58e",
+            "name": "lastwatch_gatekeeper",
+            "ok": true,
+            "content": {
+              "passed": false,
+              "reason": "SonarQube quality gate returned ERROR."
+            },
+            "metadata": {
+              "durationMs": 146833
+            }
+          }
+        },
+        {
+          "nodeId": "steward",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-20T11:19:50.550Z",
+          "endedAt": "2026-12-20T11:19:50.868Z",
+          "input": {
+            "id": "tool_call_8b42e167-23be-4901-99c5-5d0a107cc58e",
+            "name": "lastwatch_gatekeeper",
+            "ok": true,
+            "content": {
+              "passed": false,
+              "reason": "SonarQube quality gate returned ERROR."
+            },
+            "metadata": {
+              "durationMs": 146833
+            }
+          },
+          "output": {
+            "id": "tool_call_f617e8ff-bbc2-47a1-b32c-e0e073668ddc",
+            "name": "lastwatch_steward",
+            "ok": true,
+            "content": {
+              "status": "reverted",
+              "reason": "SonarQube quality gate returned ERROR."
+            },
+            "metadata": {
+              "durationMs": 317
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_f617e8ff-bbc2-47a1-b32c-e0e073668ddc",
+            "name": "lastwatch_steward",
+            "ok": true,
+            "content": {
+              "status": "reverted",
+              "reason": "SonarQube quality gate returned ERROR."
+            },
+            "metadata": {
+              "durationMs": 317
+            }
+          }
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-20T11:19:50.871Z",
+          "endedAt": "2026-12-20T11:19:50.871Z",
+          "input": {
+            "status": "reverted",
+            "reason": "SonarQube quality gate returned ERROR."
+          },
+          "output": {
+            "status": "reverted",
+            "reason": "SonarQube quality gate returned ERROR."
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "1953b746641df45e948177b6af719bb604214847494de1a656a884bc4356cf49"
+  }
+}

@@ -46,7 +46,7 @@ export interface AttemptRecord {
   readonly policyViolations: string[];
   readonly testPassCount: number;
   readonly testRunCount: number;
-  readonly qualityGateStatus?: "OK" | "ERROR" | "WARN" | "SKIPPED";
+  readonly qualityGateStatus?: "OK" | "ERROR" | "WARN" | "SKIPPED" | "PR_PENDING";
   readonly outcome: "passed" | "policy_blocked" | "tests_failed" | "gate_failed" | "tirion_failed";
   readonly reason: string;
   readonly tokensUsed?: number;

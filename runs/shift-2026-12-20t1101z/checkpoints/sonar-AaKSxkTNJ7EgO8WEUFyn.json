@@ -1,0 +1,237 @@
+{
+  "workflowRunId": "workflow_run_9f22f6f0-deef-4096-93ad-7480eb29f394",
+  "checkpoint": {
+    "id": "workflow_checkpoint_c86c2acf-c509-44d2-91fa-08d05f910816",
+    "phase": "finished",
+    "superstep": 4,
+    "createdAt": "2026-12-20T11:04:09.710Z",
+    "completedNodeIds": [
+      "input",
+      "mechanic",
+      "gatekeeper",
+      "steward",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "mechanic",
+      "gatekeeper",
+      "steward",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-mechanic",
+      "mechanic-gatekeeper",
+      "gatekeeper-steward",
+      "steward-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "itemId": "sonar-AaKSxkTNJ7EgO8WEUFyn"
+      },
+      "nodes": {
+        "input": {
+          "itemId": "sonar-AaKSxkTNJ7EgO8WEUFyn"
+        },
+        "mechanic": {
+          "id": "tool_call_77fbef28-9e75-4d3b-8d7d-b99ecca54180",
+          "name": "lastwatch_mechanic",
+          "ok": true,
+          "content": {
+            "outcome": "policy_blocked",
+            "worktreePath": "C:\\Users\\user\\Desktop\\Night shift\\.lastwatch\\worktrees\\lastwatch-sonar-AaKSxkTNJ7EgO8WEUFyn"
+          },
+          "metadata": {
+            "durationMs": 18730
+          }
+        },
+        "gatekeeper": {
+          "id": "tool_call_4825b759-63e5-4280-a34b-973a2618a238",
+          "name": "lastwatch_gatekeeper",
+          "ok": true,
+          "content": {
+            "passed": false,
+            "reason": "Empty patch: no files were modified."
+          },
+          "metadata": {
+            "durationMs": 8
+          }
+        },
+        "steward": {
+          "id": "tool_call_23f15615-a500-4fa4-bbe9-79103ecc2649",
+          "name": "lastwatch_steward",
+          "ok": true,
+          "content": {
+            "status": "reverted",
+            "reason": "Empty patch: no files were modified."
+          },
+          "metadata": {
+            "durationMs": 1003
+          }
+        },
+        "final": {
+          "status": "reverted",
+          "reason": "Empty patch: no files were modified."
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-20T11:03:49.950Z",
+          "endedAt": "2026-12-20T11:03:49.951Z",
+          "input": {
+            "itemId": "sonar-AaKSxkTNJ7EgO8WEUFyn"
+          },
+          "output": {
+            "itemId": "sonar-AaKSxkTNJ7EgO8WEUFyn"
+          }
+        },
+        {
+          "nodeId": "mechanic",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-20T11:03:49.953Z",
+          "endedAt": "2026-12-20T11:04:08.684Z",
+          "input": {
+            "itemId": "sonar-AaKSxkTNJ7EgO8WEUFyn"
+          },
+          "output": {
+            "id": "tool_call_77fbef28-9e75-4d3b-8d7d-b99ecca54180",
+            "name": "lastwatch_mechanic",
+            "ok": true,
+            "content": {
+              "outcome": "policy_blocked",
+              "worktreePath": "C:\\Users\\user\\Desktop\\Night shift\\.lastwatch\\worktrees\\lastwatch-sonar-AaKSxkTNJ7EgO8WEUFyn"
+            },
+            "metadata": {
+              "durationMs": 18730
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_77fbef28-9e75-4d3b-8d7d-b99ecca54180",
+            "name": "lastwatch_mechanic",
+            "ok": true,
+            "content": {
+              "outcome": "policy_blocked",
+              "worktreePath": "C:\\Users\\user\\Desktop\\Night shift\\.lastwatch\\worktrees\\lastwatch-sonar-AaKSxkTNJ7EgO8WEUFyn"
+            },
+            "metadata": {
+              "durationMs": 18730
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "gatekeeper",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-20T11:04:08.688Z",
+          "endedAt": "2026-12-20T11:04:08.698Z",
+          "input": {
+            "id": "tool_call_77fbef28-9e75-4d3b-8d7d-b99ecca54180",
+            "name": "lastwatch_mechanic",
+            "ok": true,
+            "content": {
+              "outcome": "policy_blocked",
+              "worktreePath": "C:\\Users\\user\\Desktop\\Night shift\\.lastwatch\\worktrees\\lastwatch-sonar-AaKSxkTNJ7EgO8WEUFyn"
+            },
+            "metadata": {
+              "durationMs": 18730
+            }
+          },
+          "output": {
+            "id": "tool_call_4825b759-63e5-4280-a34b-973a2618a238",
+            "name": "lastwatch_gatekeeper",
+            "ok": true,
+            "content": {
+              "passed": false,
+              "reason": "Empty patch: no files were modified."
+            },
+            "metadata": {
+              "durationMs": 8
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_4825b759-63e5-4280-a34b-973a2618a238",
+            "name": "lastwatch_gatekeeper",
+            "ok": true,
+            "content": {
+              "passed": false,
+              "reason": "Empty patch: no files were modified."
+            },
+            "metadata": {
+              "durationMs": 8
+            }
+          }
+        },
+        {
+          "nodeId": "steward",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-20T11:04:08.700Z",
+          "endedAt": "2026-12-20T11:04:09.704Z",
+          "input": {
+            "id": "tool_call_4825b759-63e5-4280-a34b-973a2618a238",
+            "name": "lastwatch_gatekeeper",
+            "ok": true,
+            "content": {
+              "passed": false,
+              "reason": "Empty patch: no files were modified."
+            },
+            "metadata": {
+              "durationMs": 8
+            }
+          },
+          "output": {
+            "id": "tool_call_23f15615-a500-4fa4-bbe9-79103ecc2649",
+            "name": "lastwatch_steward",
+            "ok": true,
+            "content": {
+              "status": "reverted",
+              "reason": "Empty patch: no files were modified."
+            },
+            "metadata": {
+              "durationMs": 1003
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_23f15615-a500-4fa4-bbe9-79103ecc2649",
+            "name": "lastwatch_steward",
+            "ok": true,
+            "content": {
+              "status": "reverted",
+              "reason": "Empty patch: no files were modified."
+            },
+            "metadata": {
+              "durationMs": 1003
+            }
+          }
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-20T11:04:09.707Z",
+          "endedAt": "2026-12-20T11:04:09.707Z",
+          "input": {
+            "status": "reverted",
+            "reason": "Empty patch: no files were modified."
+          },
+          "output": {
+            "status": "reverted",
+            "reason": "Empty patch: no files were modified."
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "1953b746641df45e948177b6af719bb604214847494de1a656a884bc4356cf49"
+  }
+}

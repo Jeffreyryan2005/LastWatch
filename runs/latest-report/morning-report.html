@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LastWatch Handover — shift-2026-12-20t1101z</title>
+  <style>
+    :root {
+      --bg: #f6f5f2;
+      --surface: #ffffff;
+      --ink: #18181b;
+      --muted: #52525b;
+      --line: #dedbd4;
+      --ok: #0f766e;
+      --warn: #b45309;
+      --bad: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px 20px 64px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+      line-height: 1.5;
+    }
+    main { max-width: 880px; margin: 0 auto; }
+    header { border-bottom: 2px solid var(--ink); padding-bottom: 18px; margin-bottom: 24px; }
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 0 0 6px;
+    }
+    h1 { font-size: 28px; margin: 0 0 8px; letter-spacing: -0.02em; }
+    .lead { margin: 0; color: var(--muted); font-size: 15px; }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+    .metric { background: var(--surface); padding: 14px 16px; }
+    .metric-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .metric-value { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 22px; font-weight: 600; margin-top: 4px; }
+    .callout {
+      border-left: 3px solid var(--ok);
+      background: var(--surface);
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      font-size: 14px;
+      border-top: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    h2 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 28px 0 10px;
+      color: var(--muted);
+    }
+    .row {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left-width: 3px;
+      padding: 12px 16px;
+      margin-bottom: 8px;
+    }
+    .row-ok { border-left-color: var(--ok); }
+    .row-warn { border-left-color: var(--warn); }
+    .row-bad { border-left-color: var(--bad); }
+    .row-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+    .row-link { margin-left: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+    .row-link a { color: var(--ok); }
+    .badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      padding: 1px 6px;
+      border: 1px solid var(--line);
+    }
+    .badge-ok { color: var(--ok); }
+    .badge-warn { color: var(--warn); }
+    .badge-bad { color: var(--bad); }
+    .row-detail { margin: 6px 0 4px; font-size: 14px; }
+    .row-meta { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: var(--muted); }
+    .empty { background: var(--surface); border: 1px dashed var(--line); padding: 12px 16px; color: var(--muted); font-size: 14px; margin: 0; }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); font-size: 13px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: #fbfaf8; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; white-space: nowrap; }
+    .agent { color: var(--muted); }
+    .diff-box { margin-top: 8px; }
+    .diff-box summary { cursor: pointer; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: var(--muted); }
+    .diff-box pre { margin: 8px 0 0; padding: 10px 12px; background: #fbfaf8; border: 1px solid var(--line); overflow-x: auto; font-size: 12px; line-height: 1.45; }
+    footer { margin-top: 28px; font-size: 12px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">LastWatch Morning Handover · shift-2026-12-20t1101z · 8h 1m</p>
+      <h1>C:\Users\user\Desktop\Night shift (main)</h1>
+      <p class="lead">8h 1m shift complete: 0 clean fix(es) ready, 11 self-reverted, 0 left for a human.</p>
+    </header>
+
+    <section class="metrics">
+      <div class="metric">
+        <div class="metric-label">Verified Fixes</div>
+        <div class="metric-value">0</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Self-Reverted</div>
+        <div class="metric-value">11</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Needs Human</div>
+        <div class="metric-value">0</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">SonarQube Gate</div>
+        <div class="metric-value">OK (11 → 11)</div>
+      </div>
+    </section>
+
+    
+
+    <h2>What Went Wrong / Refused to Touch</h2>
+    
+        <article class="row row-bad">
+          <div class="row-head">
+            <span class="badge badge-bad">reverted</span>
+            <strong>VULNERABILITY: Omitting &quot;--ignore-scripts&quot; allows lifecycle scripts to run during package installation.</strong>
+            <span class="row-link"><code>lastwatch/sonar-AaKSxkTNJ7EgO8WEUFym</code></span>
+          </div>
+          <p class="row-detail">Empty patch: no files were modified.</p>
+          <p class="row-meta">sonar-AaKSxkTNJ7EgO8WEUFym · sonar_issue · MAJOR · 0/0 tests · session sess_6ff</p>
+          
+        </article>
+
+        <article class="row row-bad">
+          <div class="row-head">
+            <span class="badge badge-bad">reverted</span>
+            <strong>VULNERABILITY: Use full commit SHA hash for this dependency.</strong>
+            <span class="row-link"><code>lastwatch/sonar-AaKSxkTNJ7EgO8WEUFyn</code></span>
+          </div>
+          <p class="row-detail">Empty patch: no files were modified.</p>
+          <p class="row-meta">sonar-AaKSxkTNJ7EgO8WEUFyn · sonar_issue · MAJOR · 0/0 tests · session sess_14e</p>
+          
+        </article>
+
+        <article class="row row-bad">
+          <div class="row-head">
+            <span class="badge badge-bad">reverted</span>
+            <strong>VULNERABILITY: Make sure the &quot;PATH&quot; variable only contains fixed, unwriteable directories.</strong>
+            <span class="row-link"><code>lastwatch/sonar-AaKSxkUvJ7EgO8WEUFys</code></span>
+          </div>
+          <p class="row-detail">SonarQube quality gate returned ERROR.</p>
+          <p class="row-meta">sonar-AaKSxkUvJ7EgO8WEUFys · sonar_issue · MINOR · 3/3 tests · session sess_a5d</p>
+          <details class="diff-box"><summary>Inspect patch diff (11 line(s))</summary><pre><code>diff --git a/scripts/smoke-tirion.mjs b/scripts/smoke-tirion.mjs
+index 11b9aef..3099ba1 100644
+--- a/scripts/smoke-tirion.mjs
++++ b/scripts/smoke-tirion.mjs
+@@ -4,6 +4,7 @@ import { join, resolve } from &quot;node:path&quot;;
+ import { execFileSync } from &quot;node:child_process&quot;;
+ import { runTirionFixWithOmega } from &quot;../dist/integrations/tirion.js&quot;;
+ 
++const gitBin = process.platform === &quot;win32&quot; ? &quot;C:\\Program Files\\Git\\cmd\\git.exe&quot; : &quot;/usr/bin/git&quot;;
+ const tirionCandidate =
+   process.env.TIRION_BIN ||
+   (process.platform === &quot;win32&quot; &amp;&amp; process.env.LOCALAPPDATA
+@@ -14,16 +15,16 @@ const workDir = mkdtempSync(join(tmpdir(), &quot;lastwatch-smoke-&quot;));
+ const runsDir = mkdtempSync(join(tmpdir(), &quot;lastwatch-smoke-runs-&quot;));
+ 
+ try {
+-  execFileSync(&quot;git&quot;, [&quot;init&quot;, &quot;-b&quot;, &quot;main&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
+-  execFileSync(&quot;git&quot;, [&quot;config&quot;, &quot;user.email&quot;, &quot;smoke@lastwatch.local&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
+-  execFileSync(&quot;git&quot;, [&quot;config&quot;, &quot;user.name&quot;, &quot;LastWatch Smoke&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
++  execFileSync(gitBin, [&quot;init&quot;, &quot;-b&quot;, &quot;main&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
++  execFileSync(gitBin, [&quot;config&quot;, &quot;user.email&quot;, &quot;smoke@lastwatch.local&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
++  execFileSync(gitBin, [&quot;config&quot;, &quot;user.name&quot;, &quot;LastWatch Smoke&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
+   writeFileSync(
+     join(workDir, &quot;math.js&quot;),
+     &quot;export function add(a, b) {\n  return a - b;\n}\n&quot;,
+     &quot;utf8&quot;
+   );
+-  execFileSync(&quot;git&quot;, [&quot;add&quot;, &quot;-A&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
+-  execFileSync(&quot;git&quot;, [&quot;commit&quot;, &quot;-m&quot;, &quot;seed buggy add()&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
++  execFileSync(gitBin, [&quot;add&quot;, &quot;-A&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
++  execFileSync(gitBin, [&quot;commit&quot;, &quot;-m&quot;, &quot;seed buggy add()&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
+ 
+   console.log(`Running live Omega -&gt; Tirion smoke test using: ${tirionCandidate}`);
+   const result = await runTirionFixWithOmega({</code></pre></details>
+        </article>
+
+        <article class="row row-bad">
+          <div class="row-head">
+            <span class="badge badge-bad">reverted</span>
+            <strong>VULNERABILITY: Make sure the &quot;PATH&quot; variable only contains fixed, unwriteable directories.</strong>
+            <span class="row-link"><code>lastwatch/sonar-AaKSxkUvJ7EgO8WEUFyt</code></span>
+          </div>
+          <p class="row-detail">SonarQube quality gate returned ERROR.</p>
+          <p class="row-meta">sonar-AaKSxkUvJ7EgO8WEUFyt · sonar_issue · MINOR · 3/3 tests · session sess_f2f</p>
+          <details class="diff-box"><summary>Inspect patch diff (11 line(s))</summary><pre><code>diff --git a/scripts/smoke-tirion.mjs b/scripts/smoke-tirion.mjs
+index 11b9aef..e133070 100644
+--- a/scripts/smoke-tirion.mjs
++++ b/scripts/smoke-tirion.mjs
+@@ -10,20 +10,21 @@ const tirionCandidate =
+     ? resolve(process.env.LOCALAPPDATA, &quot;Programs&quot;, &quot;tirion&quot;, &quot;tirion.exe&quot;)
+     : &quot;tirion&quot;);
+ 
++const gitBin = process.platform === &quot;win32&quot; ? &quot;C:\\Program Files\\Git\\cmd\\git.exe&quot; : &quot;/usr/bin/git&quot;;
+ const workDir = mkdtempSync(join(tmpdir(), &quot;lastwatch-smoke-&quot;));
+ const runsDir = mkdtempSync(join(tmpdir(), &quot;lastwatch-smoke-runs-&quot;));
+ 
+ try {
+-  execFileSync(&quot;git&quot;, [&quot;init&quot;, &quot;-b&quot;, &quot;main&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
+-  execFileSync(&quot;git&quot;, [&quot;config&quot;, &quot;user.email&quot;, &quot;smoke@lastwatch.local&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
+-  execFileSync(&quot;git&quot;, [&quot;config&quot;, &quot;user.name&quot;, &quot;LastWatch Smoke&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
++  execFileSync(gitBin, [&quot;init&quot;, &quot;-b&quot;, &quot;main&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
++  execFileSync(gitBin, [&quot;config&quot;, &quot;user.email&quot;, &quot;smoke@lastwatch.local&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
++  execFileSync(gitBin, [&quot;config&quot;, &quot;user.name&quot;, &quot;LastWatch Smoke&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
+   writeFileSync(
+     join(workDir, &quot;math.js&quot;),
+     &quot;export function add(a, b) {\n  return a - b;\n}\n&quot;,
+     &quot;utf8&quot;
+   );
+-  execFileSync(&quot;git&quot;, [&quot;add&quot;, &quot;-A&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
+-  execFileSync(&quot;git&quot;, [&quot;commit&quot;, &quot;-m&quot;, &quot;seed buggy add()&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
++  execFileSync(gitBin, [&quot;add&quot;, &quot;-A&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
++  execFileSync(gitBin, [&quot;commit&quot;, &quot;-m&quot;, &quot;seed buggy add()&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
+ 
+   console.log(`Running live Omega -&gt; Tirion smoke test using: ${tirionCandidate}`);
+   const result = await runTirionFixWithOmega({</code></pre></details>
+        </article>
+
+        <article class="row row-bad">
+          <div class="row-head">
+            <span class="badge badge-bad">reverted</span>
+            <strong>VULNERABILITY: Make sure the &quot;PATH&quot; variable only contains fixed, unwriteable directories.</strong>
+            <span class="row-link"><code>lastwatch/sonar-AaKSxkUvJ7EgO8WEUFyu</code></span>
+          </div>
+          <p class="row-detail">SonarQube quality gate returned ERROR.</p>
+          <p class="row-meta">sonar-AaKSxkUvJ7EgO8WEUFyu · sonar_issue · MINOR · 3/3 tests · session sess_3a4</p>
+          <details class="diff-box"><summary>Inspect patch diff (11 line(s))</summary><pre><code>diff --git a/scripts/smoke-tirion.mjs b/scripts/smoke-tirion.mjs
+index 11b9aef..3099ba1 100644
+--- a/scripts/smoke-tirion.mjs
++++ b/scripts/smoke-tirion.mjs
+@@ -4,6 +4,7 @@ import { join, resolve } from &quot;node:path&quot;;
+ import { execFileSync } from &quot;node:child_process&quot;;
+ import { runTirionFixWithOmega } from &quot;../dist/integrations/tirion.js&quot;;
+ 
++const gitBin = process.platform === &quot;win32&quot; ? &quot;C:\\Program Files\\Git\\cmd\\git.exe&quot; : &quot;/usr/bin/git&quot;;
+ const tirionCandidate =
+   process.env.TIRION_BIN ||
+   (process.platform === &quot;win32&quot; &amp;&amp; process.env.LOCALAPPDATA
+@@ -14,16 +15,16 @@ const workDir = mkdtempSync(join(tmpdir(), &quot;lastwatch-smoke-&quot;));
+ const runsDir = mkdtempSync(join(tmpdir(), &quot;lastwatch-smoke-runs-&quot;));
+ 
+ try {
+-  execFileSync(&quot;git&quot;, [&quot;init&quot;, &quot;-b&quot;, &quot;main&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
+-  execFileSync(&quot;git&quot;, [&quot;config&quot;, &quot;user.email&quot;, &quot;smoke@lastwatch.local&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
+-  execFileSync(&quot;git&quot;, [&quot;config&quot;, &quot;user.name&quot;, &quot;LastWatch Smoke&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
++  execFileSync(gitBin, [&quot;init&quot;, &quot;-b&quot;, &quot;main&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
++  execFileSync(gitBin, [&quot;config&quot;, &quot;user.email&quot;, &quot;smoke@lastwatch.local&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
++  execFileSync(gitBin, [&quot;config&quot;, &quot;user.name&quot;, &quot;LastWatch Smoke&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
+   writeFileSync(
+     join(workDir, &quot;math.js&quot;),
+     &quot;export function add(a, b) {\n  return a - b;\n}\n&quot;,
+     &quot;utf8&quot;
+   );
+-  execFileSync(&quot;git&quot;, [&quot;add&quot;, &quot;-A&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
+-  execFileSync(&quot;git&quot;, [&quot;commit&quot;, &quot;-m&quot;, &quot;seed buggy add()&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
++  execFileSync(gitBin, [&quot;add&quot;, &quot;-A&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
++  execFileSync(gitBin, [&quot;commit&quot;, &quot;-m&quot;, &quot;seed buggy add()&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
+ 
+   console.log(`Running live Omega -&gt; Tirion smoke test using: ${tirionCandidate}`);
+   const result = await runTirionFixWithOmega({</code></pre></details>
+        </article>
+
+        <article class="row row-bad">
+          <div class="row-head">
+            <span class="badge badge-bad">reverted</span>
+            <strong>VULNERABILITY: Make sure the &quot;PATH&quot; variable only contains fixed, unwriteable directories.</strong>
+            <span class="row-link"><code>lastwatch/sonar-AaKSxkUvJ7EgO8WEUFyv</code></span>
+          </div>
+          <p class="row-detail">SonarQube quality gate returned ERROR.</p>
+          <p class="row-meta">sonar-AaKSxkUvJ7EgO8WEUFyv · sonar_issue · MINOR · 3/3 tests · session sess_b82</p>
+          <details class="diff-box"><summary>Inspect patch diff (11 line(s))</summary><pre><code>diff --git a/scripts/smoke-tirion.mjs b/scripts/smoke-tirion.mjs
+index 11b9aef..3099ba1 100644
+--- a/scripts/smoke-tirion.mjs
++++ b/scripts/smoke-tirion.mjs
+@@ -4,6 +4,7 @@ import { join, resolve } from &quot;node:path&quot;;
+ import { execFileSync } from &quot;node:child_process&quot;;
+ import { runTirionFixWithOmega } from &quot;../dist/integrations/tirion.js&quot;;
+ 
++const gitBin = process.platform === &quot;win32&quot; ? &quot;C:\\Program Files\\Git\\cmd\\git.exe&quot; : &quot;/usr/bin/git&quot;;
+ const tirionCandidate =
+   process.env.TIRION_BIN ||
+   (process.platform === &quot;win32&quot; &amp;&amp; process.env.LOCALAPPDATA
+@@ -14,16 +15,16 @@ const workDir = mkdtempSync(join(tmpdir(), &quot;lastwatch-smoke-&quot;));
+ const runsDir = mkdtempSync(join(tmpdir(), &quot;lastwatch-smoke-runs-&quot;));
+ 
+ try {
+-  execFileSync(&quot;git&quot;, [&quot;init&quot;, &quot;-b&quot;, &quot;main&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
+-  execFileSync(&quot;git&quot;, [&quot;config&quot;, &quot;user.email&quot;, &quot;smoke@lastwatch.local&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
+-  execFileSync(&quot;git&quot;, [&quot;config&quot;, &quot;user.name&quot;, &quot;LastWatch Smoke&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
++  execFileSync(gitBin, [&quot;init&quot;, &quot;-b&quot;, &quot;main&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
++  execFileSync(gitBin, [&quot;config&quot;, &quot;user.email&quot;, &quot;smoke@lastwatch.local&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
++  execFileSync(gitBin, [&quot;config&quot;, &quot;user.name&quot;, &quot;LastWatch Smoke&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
+   writeFileSync(
+     join(workDir, &quot;math.js&quot;),
+     &quot;export function add(a, b) {\n  return a - b;\n}\n&quot;,
+     &quot;utf8&quot;
+   );
+-  execFileSync(&quot;git&quot;, [&quot;add&quot;, &quot;-A&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
+-  execFileSync(&quot;git&quot;, [&quot;commit&quot;, &quot;-m&quot;, &quot;seed buggy add()&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
++  execFileSync(gitBin, [&quot;add&quot;, &quot;-A&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
++  execFileSync(gitBin, [&quot;commit&quot;, &quot;-m&quot;, &quot;seed buggy add()&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
+ 
+   console.log(`Running live Omega -&gt; Tirion smoke test using: ${tirionCandidate}`);
+   const result = await runTirionFixWithOmega({</code></pre></details>
+        </article>
+
+        <article class="row row-bad">
+          <div class="row-head">
+            <span class="badge badge-bad">reverted</span>
+            <strong>VULNERABILITY: Make sure the &quot;PATH&quot; variable only contains fixed, unwriteable directories.</strong>
+            <span class="row-link"><code>lastwatch/sonar-AaKSxkUvJ7EgO8WEUFyw</code></span>
+          </div>
+          <p class="row-detail">SonarQube quality gate returned ERROR.</p>
+          <p class="row-meta">sonar-AaKSxkUvJ7EgO8WEUFyw · sonar_issue · MINOR · 3/3 tests · session sess_e1d</p>
+          <details class="diff-box"><summary>Inspect patch diff (11 line(s))</summary><pre><code>diff --git a/scripts/smoke-tirion.mjs b/scripts/smoke-tirion.mjs
+index 11b9aef..4e6d13e 100644
+--- a/scripts/smoke-tirion.mjs
++++ b/scripts/smoke-tirion.mjs
+@@ -4,6 +4,7 @@ import { join, resolve } from &quot;node:path&quot;;
+ import { execFileSync } from &quot;node:child_process&quot;;
+ import { runTirionFixWithOmega } from &quot;../dist/integrations/tirion.js&quot;;
+ 
++const gitBin = process.platform === &quot;win32&quot; ? &quot;C:/Program Files/Git/cmd/git.exe&quot; : &quot;/usr/bin/git&quot;;
+ const tirionCandidate =
+   process.env.TIRION_BIN ||
+   (process.platform === &quot;win32&quot; &amp;&amp; process.env.LOCALAPPDATA
+@@ -14,16 +15,16 @@ const workDir = mkdtempSync(join(tmpdir(), &quot;lastwatch-smoke-&quot;));
+ const runsDir = mkdtempSync(join(tmpdir(), &quot;lastwatch-smoke-runs-&quot;));
+ 
+ try {
+-  execFileSync(&quot;git&quot;, [&quot;init&quot;, &quot;-b&quot;, &quot;main&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
+-  execFileSync(&quot;git&quot;, [&quot;config&quot;, &quot;user.email&quot;, &quot;smoke@lastwatch.local&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
+-  execFileSync(&quot;git&quot;, [&quot;config&quot;, &quot;user.name&quot;, &quot;LastWatch Smoke&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
++  execFileSync(gitBin, [&quot;init&quot;, &quot;-b&quot;, &quot;main&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
++  execFileSync(gitBin, [&quot;config&quot;, &quot;user.email&quot;, &quot;smoke@lastwatch.local&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
++  execFileSync(gitBin, [&quot;config&quot;, &quot;user.name&quot;, &quot;LastWatch Smoke&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
+   writeFileSync(
+     join(workDir, &quot;math.js&quot;),
+     &quot;export function add(a, b) {\n  return a - b;\n}\n&quot;,
+     &quot;utf8&quot;
+   );
+-  execFileSync(&quot;git&quot;, [&quot;add&quot;, &quot;-A&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
+-  execFileSync(&quot;git&quot;, [&quot;commit&quot;, &quot;-m&quot;, &quot;seed buggy add()&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
++  execFileSync(gitBin, [&quot;add&quot;, &quot;-A&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
++  execFileSync(gitBin, [&quot;commit&quot;, &quot;-m&quot;, &quot;seed buggy add()&quot;], { cwd: workDir, stdio: &quot;ignore&quot; });
+ 
+   console.log(`Running live Omega -&gt; Tirion smoke test using: ${tirionCandidate}`);
+   const result = await runTirionFixWithOmega({</code></pre></details>
+        </article>
+
+        <article class="row row-bad">
+          <div class="row-head">
+            <span class="badge badge-bad">reverted</span>
+            <strong>CODE_SMELL: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.</strong>
+            <span class="row-link"><code>lastwatch/sonar-AaKSxkUrJ7EgO8WEUFyr</code></span>
+          </div>
+          <p class="row-detail">SonarQube quality gate returned ERROR.</p>
+          <p class="row-meta">sonar-AaKSxkUrJ7EgO8WEUFyr · sonar_issue · MAJOR · 3/3 tests · session sess_029</p>
+          <details class="diff-box"><summary>Inspect patch diff (5 line(s))</summary><pre><code>diff --git a/src/config.ts b/src/config.ts
+index 8ed2ebb..25d674c 100644
+--- a/src/config.ts
++++ b/src/config.ts
+@@ -118,10 +118,13 @@ function resolveDefaultTirionBin(): string {
+ 
+ export function loadEnvConfig(): EnvConfig {
+   loadDotEnv();
++  const host = optionalEnv(&quot;SONAR_HOST_URL&quot;) ?? &quot;https://sonarcloud.io&quot;;
++  let end = host.length;
++  while (end &gt; 0 &amp;&amp; host[end - 1] === &quot;/&quot;) end--;
+   return {
+     omegaModel: optionalEnv(&quot;OMEGA_MODEL&quot;) ?? &quot;openai:gpt-4.1-mini&quot;,
+     tirionBin: resolveDefaultTirionBin(),
+-    sonarHostUrl: (optionalEnv(&quot;SONAR_HOST_URL&quot;) ?? &quot;https://sonarcloud.io&quot;).replace(/\/+$/u, &quot;&quot;),
++    sonarHostUrl: host.slice(0, end),
+     sonarToken: optionalEnv(&quot;SONAR_TOKEN&quot;),
+     sonarOrganization: optionalEnv(&quot;SONAR_ORGANIZATION&quot;),
+     sonarProjectKey: optionalEnv(&quot;SONAR_PROJECT_KEY&quot;),</code></pre></details>
+        </article>
+
+        <article class="row row-bad">
+          <div class="row-head">
+            <span class="badge badge-bad">reverted</span>
+            <strong>VULNERABILITY: Make sure the &quot;PATH&quot; variable only contains fixed, unwriteable directories.</strong>
+            <span class="row-link"><code>lastwatch/sonar-AaKSxkUoJ7EgO8WEUFyq</code></span>
+          </div>
+          <p class="row-detail">SonarQube quality gate returned ERROR.</p>
+          <p class="row-meta">sonar-AaKSxkUoJ7EgO8WEUFyq · sonar_issue · MINOR · 3/3 tests · session sess_0a8</p>
+          <details class="diff-box"><summary>Inspect patch diff (6 line(s))</summary><pre><code>diff --git a/src/integrations/git-worktree.ts b/src/integrations/git-worktree.ts
+index 10c0baf..bd7f502 100644
+--- a/src/integrations/git-worktree.ts
++++ b/src/integrations/git-worktree.ts
+@@ -9,8 +9,12 @@ export interface GitDiffSummary {
+ }
+ 
+ function git(repoPath: string, args: string[]): string {
+-  return execFileSync(&quot;git&quot;, args, {
++  const windows = process.platform === &quot;win32&quot;;
++  const executable = windows ? &quot;C:\\Program Files\\Git\\cmd\\git.exe&quot; : &quot;/usr/bin/git&quot;;
++  const path = windows ? &quot;C:\\Program Files\\Git\\cmd;C:\\Windows\\System32&quot; : &quot;/usr/bin:/bin&quot;;
++  return execFileSync(executable, args, {
+     cwd: repoPath,
++    env: { ...process.env, PATH: path },
+     encoding: &quot;utf8&quot;,
+     stdio: [&quot;ignore&quot;, &quot;pipe&quot;, &quot;pipe&quot;],
+     maxBuffer: 10 * 1024 * 1024</code></pre></details>
+        </article>
+
+        <article class="row row-bad">
+          <div class="row-head">
+            <span class="badge badge-bad">reverted</span>
+            <strong>CODE_SMELL: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.</strong>
+            <span class="row-link"><code>lastwatch/sonar-AaKSxkUmJ7EgO8WEUFyo</code></span>
+          </div>
+          <p class="row-detail">SonarQube quality gate returned ERROR.</p>
+          <p class="row-meta">sonar-AaKSxkUmJ7EgO8WEUFyo · sonar_issue · MAJOR · 3/3 tests · session sess_fe3</p>
+          <details class="diff-box"><summary>Inspect patch diff (2 line(s))</summary><pre><code>diff --git a/src/integrations/tests.ts b/src/integrations/tests.ts
+index 17a263f..309ac74 100644
+--- a/src/integrations/tests.ts
++++ b/src/integrations/tests.ts
+@@ -71,7 +71,7 @@ export function extractFailedTestNames(output: string): string[] {
+   const names = new Set&lt;string&gt;();
+   for (const rawLine of output.split(/\r?\n/u)) {
+     const line = rawLine.trim();
+-    const vitestMatch = /^(?:FAIL|×|✕)\s+(.+)$/u.exec(line);
++    const vitestMatch = /^(?:FAIL|×|✕)\s+(\S.*)$/u.exec(line);
+     if (vitestMatch?.[1]) {
+       names.add(vitestMatch[1].trim().slice(0, 140));
+       continue;</code></pre></details>
+        </article>
+
+        <article class="row row-bad">
+          <div class="row-head">
+            <span class="badge badge-bad">reverted</span>
+            <strong>CODE_SMELL: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.</strong>
+            <span class="row-link"><code>lastwatch/sonar-AaKSxkUmJ7EgO8WEUFyp</code></span>
+          </div>
+          <p class="row-detail">SonarQube quality gate returned ERROR.</p>
+          <p class="row-meta">sonar-AaKSxkUmJ7EgO8WEUFyp · sonar_issue · MAJOR · 3/3 tests · session sess_c41</p>
+          <details class="diff-box"><summary>Inspect patch diff (2 line(s))</summary><pre><code>diff --git a/src/integrations/tests.ts b/src/integrations/tests.ts
+index 17a263f..2f76e83 100644
+--- a/src/integrations/tests.ts
++++ b/src/integrations/tests.ts
+@@ -76,7 +76,7 @@ export function extractFailedTestNames(output: string): string[] {
+       names.add(vitestMatch[1].trim().slice(0, 140));
+       continue;
+     }
+-    const nodeTestMatch = /^not ok \d+\s+-\s+(.+)$/u.exec(line);
++    const nodeTestMatch = /^not ok \d+\s+-\s+(\S.*)$/u.exec(line);
+     if (nodeTestMatch?.[1]) {
+       names.add(nodeTestMatch[1].trim().slice(0, 140));
+     }</code></pre></details>
+        </article>
+
+    <h2>Verified Fixes Ready for Review</h2>
+    <p class="empty">No code changes cleared verification overnight.</p>
+
+    <h2>Skipped by Policy / Memory</h2>
+    <p class="empty">Nothing skipped.</p>
+
+    <h2>SonarQube Quality Gate Conditions</h2>
+    <table>
+      <thead>
+        <tr><th>Metric</th><th>Actual</th><th>Threshold</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mono">new_reliability_rating</td>
+          <td class="mono">1</td>
+          <td class="mono">1</td>
+          <td class="mono">OK</td>
+        </tr>
+<tr>
+          <td class="mono">new_security_rating</td>
+          <td class="mono">1</td>
+          <td class="mono">1</td>
+          <td class="mono">OK</td>
+        </tr>
+<tr>
+          <td class="mono">new_maintainability_rating</td>
+          <td class="mono">1</td>
+          <td class="mono">1</td>
+          <td class="mono">OK</td>
+        </tr>
+<tr>
+          <td class="mono">new_duplicated_lines_density</td>
+          <td class="mono">0.0</td>
+          <td class="mono">3</td>
+          <td class="mono">OK</td>
+        </tr>
+<tr>
+          <td class="mono">new_security_hotspots_reviewed</td>
+          <td class="mono">100.0</td>
+          <td class="mono">100</td>
+          <td class="mono">OK</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Shift Log (Last 24 of 128 Events)</h2>
+    <table>
+      <thead>
+        <tr><th>Time</th><th>Agent</th><th>Event</th><th>Detail</th></tr>
+      </thead>
+      <tbody>
+      <tr>
+        <td class="mono">20 Dec, 22:24</td>
+        <td class="mono agent">scout</td>
+        <td class="mono">scout.completed</td>
+        <td>Scout found 11 item(s); tests 3/3 passed.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">20 Dec, 22:24</td>
+        <td class="mono agent">triage</td>
+        <td class="mono">triage.completed</td>
+        <td>Triage queued 0 item(s) within remaining shift budget (10).</td>
+      </tr>
+
+      <tr>
+        <td class="mono">20 Dec, 22:24</td>
+        <td class="mono agent">supervisor</td>
+        <td class="mono">shift.cycle_completed</td>
+        <td>Cycle 11/16 complete.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">20 Dec, 22:54</td>
+        <td class="mono agent">supervisor</td>
+        <td class="mono">shift.cycle_started</td>
+        <td>Starting overnight cycle 12/16.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">20 Dec, 22:55</td>
+        <td class="mono agent">scout</td>
+        <td class="mono">scout.completed</td>
+        <td>Scout found 11 item(s); tests 3/3 passed.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">20 Dec, 22:55</td>
+        <td class="mono agent">triage</td>
+        <td class="mono">triage.completed</td>
+        <td>Triage queued 0 item(s) within remaining shift budget (10).</td>
+      </tr>
+
+      <tr>
+        <td class="mono">20 Dec, 22:55</td>
+        <td class="mono agent">supervisor</td>
+        <td class="mono">shift.cycle_completed</td>
+        <td>Cycle 12/16 complete.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">20 Dec, 23:25</td>
+        <td class="mono agent">supervisor</td>
+        <td class="mono">shift.cycle_started</td>
+        <td>Starting overnight cycle 13/16.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">20 Dec, 23:26</td>
+        <td class="mono agent">scout</td>
+        <td class="mono">scout.completed</td>
+        <td>Scout found 11 item(s); tests 3/3 passed.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">20 Dec, 23:26</td>
+        <td class="mono agent">triage</td>
+        <td class="mono">triage.completed</td>
+        <td>Triage queued 0 item(s) within remaining shift budget (10).</td>
+      </tr>
+
+      <tr>
+        <td class="mono">20 Dec, 23:26</td>
+        <td class="mono agent">supervisor</td>
+        <td class="mono">shift.cycle_completed</td>
+        <td>Cycle 13/16 complete.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">20 Dec, 23:56</td>
+        <td class="mono agent">supervisor</td>
+        <td class="mono">shift.cycle_started</td>
+        <td>Starting overnight cycle 14/16.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">20 Dec, 23:58</td>
+        <td class="mono agent">scout</td>
+        <td class="mono">scout.completed</td>
+        <td>Scout found 11 item(s); tests 3/3 passed.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">20 Dec, 23:58</td>
+        <td class="mono agent">triage</td>
+        <td class="mono">triage.completed</td>
+        <td>Triage queued 0 item(s) within remaining shift budget (10).</td>
+      </tr>
+
+      <tr>
+        <td class="mono">20 Dec, 23:58</td>
+        <td class="mono agent">supervisor</td>
+        <td class="mono">shift.cycle_completed</td>
+        <td>Cycle 14/16 complete.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">21 Dec, 00:28</td>
+        <td class="mono agent">supervisor</td>
+        <td class="mono">shift.cycle_started</td>
+        <td>Starting overnight cycle 15/16.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">21 Dec, 00:29</td>
+        <td class="mono agent">scout</td>
+        <td class="mono">scout.completed</td>
+        <td>Scout found 11 item(s); tests 3/3 passed.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">21 Dec, 00:29</td>
+        <td class="mono agent">triage</td>
+        <td class="mono">triage.completed</td>
+        <td>Triage queued 0 item(s) within remaining shift budget (10).</td>
+      </tr>
+
+      <tr>
+        <td class="mono">21 Dec, 00:29</td>
+        <td class="mono agent">supervisor</td>
+        <td class="mono">shift.cycle_completed</td>
+        <td>Cycle 15/16 complete.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">21 Dec, 00:31</td>
+        <td class="mono agent">supervisor</td>
+        <td class="mono">shift.cycle_started</td>
+        <td>Starting overnight cycle 16/16.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">21 Dec, 00:32</td>
+        <td class="mono agent">scout</td>
+        <td class="mono">scout.completed</td>
+        <td>Scout found 11 item(s); tests 3/3 passed.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">21 Dec, 00:32</td>
+        <td class="mono agent">triage</td>
+        <td class="mono">triage.completed</td>
+        <td>Triage queued 0 item(s) within remaining shift budget (10).</td>
+      </tr>
+
+      <tr>
+        <td class="mono">21 Dec, 00:32</td>
+        <td class="mono agent">supervisor</td>
+        <td class="mono">shift.cycle_completed</td>
+        <td>Cycle 16/16 complete.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">21 Dec, 00:32</td>
+        <td class="mono agent">supervisor</td>
+        <td class="mono">shift.completed</td>
+        <td>Shift shift-2026-12-20t1101z completed cleanly.</td>
+      </tr></tbody>
+    </table>
+
+    <footer>
+      Generated at 21 Dec, 00:32 (Asia/Kolkata) ·
+      Tirion calls: 11 · Tokens: 11,48,933 ·
+      Source: runs/shift-2026-12-20t1101z/events.jsonl
+    </footer>
+  </main>
+</body>
+</html>

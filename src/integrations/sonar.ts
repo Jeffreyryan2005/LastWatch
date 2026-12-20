@@ -143,14 +143,21 @@ export class SonarClient {
     });
 
     const now = new Date().toISOString();
-    return response.issues.map((issue) => {
+    const seenRuleFile = new Set<string>();
+    const items: WorkItem[] = [];
+    for (const issue of response.issues) {
       const filePath = issue.component.includes(":")
         ? issue.component.split(":").slice(1).join(":")
         : issue.component;
 
-      return {
+      // Group repeated occurrences of the same rule in the same file into one PR.
+      const dedupeKey = `${issue.rule}:${filePath}`;
+      if (seenRuleFile.has(dedupeKey)) continue;
+      seenRuleFile.add(dedupeKey);
+
+      items.push({
         id: `sonar-${issue.key}`,
-        fingerprint: `sonar:${issue.rule}:${filePath}:${issue.line ?? 0}`,
+        fingerprint: `sonar:${issue.rule}:${filePath}`,
         kind: "sonar_issue",
         severity: issue.severity,
         title: `${issue.type}: ${issue.message}`,
@@ -166,8 +173,9 @@ export class SonarClient {
         lastCompletedStep: "scouted",
         attempts: [],
         updatedAt: now
-      };
-    });
+      });
+    }
+    return items;
   }
 }
 
