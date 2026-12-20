@@ -1,0 +1,42 @@
+{
+  "name": "lastwatch",
+  "version": "0.1.0",
+  "description": "Overnight repo maintenance crew built on Omega, Tirion, and SonarQube",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:crash-recovery": "vitest run test/crash-recovery.test.ts",
+    "doctor": "tsx src/cli.ts doctor",
+    "shift": "tsx src/cli.ts shift",
+    "resume": "tsx src/cli.ts resume",
+    "report": "tsx src/cli.ts report",
+    "status": "tsx src/cli.ts status",
+    "smoke:tirion": "node scripts/smoke-tirion.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "private": "false",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "^1.8.0",
+    "@future-agi/omega-memory": "^1.8.0",
+    "@future-agi/omega-sdk": "^1.8.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^3.2.7",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^3.2.7"
+  },
+  "bin": {
+    "lastwatch": "dist/cli.js"
+  }
+}

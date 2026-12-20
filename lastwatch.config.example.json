@@ -1,0 +1,35 @@
+{
+  "target": {
+    "repoPath": ".",
+    "baseBranch": "main",
+    "branchPrefix": "lastwatch/",
+    "testCommand": "npm test",
+    "flakeProbeRuns": 5,
+    "verifyPassRuns": 5
+  },
+  "schedule": {
+    "shiftDurationHours": 8,
+    "cycleIntervalMinutes": 20,
+    "maxConcurrentFixes": 1
+  },
+  "budget": {
+    "maxFixesPerShift": 6,
+    "maxAttemptsPerItem": 2,
+    "maxDiffLines": 120,
+    "maxFilesChanged": 5,
+    "tirionTimeoutMs": 300000
+  },
+  "policy": {
+    "allowedSeverities": ["BLOCKER", "CRITICAL", "MAJOR", "MINOR"],
+    "allowedTypes": ["BUG", "VULNERABILITY", "CODE_SMELL"],
+    "blockSuppressionComments": true,
+    "blockTestSkipping": true,
+    "openPullRequests": false,
+    "requirePassingQualityGate": true
+  },
+  "report": {
+    "outputDir": "runs/latest-report",
+    "webhookFormat": "discord",
+    "timezone": "Asia/Kolkata"
+  }
+}
