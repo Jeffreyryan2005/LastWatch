@@ -1,0 +1,370 @@
+{
+  "shiftId": "shift-2026-12-20t2053z",
+  "startedAt": "2026-12-20T20:53:43.085Z",
+  "updatedAt": "2026-12-20T21:13:23.706Z",
+  "status": "completed",
+  "targetRepo": "C:\\Users\\user\\Desktop\\Night shift",
+  "baseBranch": "main",
+  "cycleCount": 1,
+  "completedCycles": 1,
+  "items": [
+    {
+      "id": "sonar-AaKSxkTNJ7EgO8WEUFym",
+      "fingerprint": "sonar:githubactions:S6505:.github/workflows/ci.yml",
+      "kind": "sonar_issue",
+      "severity": "MAJOR",
+      "title": "VULNERABILITY: Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation.",
+      "riskScore": 75,
+      "evidence": {
+        "filePath": ".github/workflows/ci.yml",
+        "line": 25,
+        "rule": "githubactions:S6505",
+        "sonarKey": "AaKSxkTNJ7EgO8WEUFym",
+        "summary": "MAJOR VULNERABILITY (githubactions:S6505) at .github/workflows/ci.yml:25 — Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation."
+      },
+      "status": "skipped",
+      "lastCompletedStep": "scouted",
+      "attempts": [],
+      "updatedAt": "2026-12-20T20:53:44.392Z",
+      "finalReason": "Skipped by ShiftMemory cooldown (previously fixed or rejected)."
+    },
+    {
+      "id": "sonar-AaKSxkTNJ7EgO8WEUFyn",
+      "fingerprint": "sonar:githubactions:S7637:.github/workflows/ci.yml",
+      "kind": "sonar_issue",
+      "severity": "MAJOR",
+      "title": "VULNERABILITY: Use full commit SHA hash for this dependency.",
+      "riskScore": 75,
+      "evidence": {
+        "filePath": ".github/workflows/ci.yml",
+        "line": 34,
+        "rule": "githubactions:S7637",
+        "sonarKey": "AaKSxkTNJ7EgO8WEUFyn",
+        "summary": "MAJOR VULNERABILITY (githubactions:S7637) at .github/workflows/ci.yml:34 — Use full commit SHA hash for this dependency."
+      },
+      "status": "skipped",
+      "lastCompletedStep": "scouted",
+      "attempts": [],
+      "updatedAt": "2026-12-20T20:53:44.392Z",
+      "finalReason": "Skipped by ShiftMemory cooldown (previously fixed or rejected)."
+    },
+    {
+      "id": "sonar-AaKSxkUvJ7EgO8WEUFys",
+      "fingerprint": "sonar:javascript:S4036:scripts/smoke-tirion.mjs",
+      "kind": "sonar_issue",
+      "severity": "MINOR",
+      "title": "VULNERABILITY: Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+      "riskScore": 50,
+      "evidence": {
+        "filePath": "scripts/smoke-tirion.mjs",
+        "line": 17,
+        "rule": "javascript:S4036",
+        "sonarKey": "AaKSxkUvJ7EgO8WEUFys",
+        "summary": "MINOR VULNERABILITY (javascript:S4036) at scripts/smoke-tirion.mjs:17 — Make sure the \"PATH\" variable only contains fixed, unwriteable directories."
+      },
+      "status": "pr_opened",
+      "lastCompletedStep": "steward",
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedAt": "2026-12-20T21:04:04.173Z",
+          "finishedAt": "2026-12-20T21:05:10.543Z",
+          "tirionSessionId": "sess_bc93ec499901e3eb",
+          "exitClassification": "success",
+          "diffLines": 11,
+          "filesChanged": [
+            "scripts/smoke-tirion.mjs"
+          ],
+          "diffPreview": "diff --git a/scripts/smoke-tirion.mjs b/scripts/smoke-tirion.mjs\nindex 11b9aef..3099ba1 100644\n--- a/scripts/smoke-tirion.mjs\n+++ b/scripts/smoke-tirion.mjs\n@@ -4,6 +4,7 @@ import { join, resolve } from \"node:path\";\n import { execFileSync } from \"node:child_process\";\n import { runTirionFixWithOmega } from \"../dist/integrations/tirion.js\";\n \n+const gitBin = process.platform === \"win32\" ? \"C:\\\\Program Files\\\\Git\\\\cmd\\\\git.exe\" : \"/usr/bin/git\";\n const tirionCandidate =\n   process.env.TIRION_BIN ||\n   (process.platform === \"win32\" && process.env.LOCALAPPDATA\n@@ -14,16 +15,16 @@ const workDir = mkdtempSync(join(tmpdir(), \"lastwatch-smoke-\"));\n const runsDir = mkdtempSync(join(tmpdir(), \"lastwatch-smoke-runs-\"));\n \n try {\n-  execFileSync(\"git\", [\"init\", \"-b\", \"main\"], { cwd: workDir, stdio: \"ignore\" });\n-  execFileSync(\"git\", [\"config\", \"user.email\", \"smoke@lastwatch.local\"], { cwd: workDir, stdio: \"ignore\" });\n-  execFileSync(\"git\", [\"config\", \"user.name\", \"LastWatch Smoke\"], { cwd: workDir, stdio: \"ignore\" });\n+  execFileSync(gitBin, [\"init\", \"-b\", \"main\"], { cwd: workDir, stdio: \"ignore\" });\n+  execFileSync(gitBin, [\"config\", \"user.email\", \"smoke@lastwatch.local\"], { cwd: workDir, stdio: \"ignore\" });\n+  execFileSync(gitBin, [\"config\", \"user.name\", \"LastWatch Smoke\"], { cwd: workDir, stdio: \"ignore\" });\n   writeFileSync(\n     join(workDir, \"math.js\"),\n     \"export function add(a, b) {\\n  return a - b;\\n}\\n\",\n     \"utf8\"\n   );\n-  execFileSync(\"git\", [\"add\", \"-A\"], { cwd: workDir, stdio: \"ignore\" });\n-  execFileSync(\"git\", [\"commit\", \"-m\", \"seed buggy add()\"], { cwd: workDir, stdio: \"ignore\" });\n+  execFileSync(gitBin, [\"add\", \"-A\"], { cwd: workDir, stdio: \"ignore\" });\n+  execFileSync(gitBin, [\"commit\", \"-m\", \"seed buggy add()\"], { cwd: workDir, stdio: \"ignore\" });\n \n   console.log(`Running live Omega -> Tirion smoke test using: ${tirionCandidate}`);\n   const result = await runTirionFixWithOmega({",
+          "policyViolations": [],
+          "testPassCount": 3,
+          "testRunCount": 3,
+          "outcome": "passed",
+          "reason": "Passed 3/3 test runs and SonarQube check (PR_PENDING).",
+          "tokensUsed": 153995,
+          "durationMs": 66370,
+          "qualityGateStatus": "PR_PENDING"
+        }
+      ],
+      "updatedAt": "2026-12-20T21:07:20.298Z",
+      "branchName": "lastwatch/sonar-AaKSxkUvJ7EgO8WEUFys",
+      "commitSha": "90f697fb386920267419b1c8d3b5cdbc108adfb1",
+      "prUrl": "https://github.com/Jeffreyryan2005/LastWatch/pull/8",
+      "finalReason": "Opened draft PR #8 after 3/3 passing test runs."
+    },
+    {
+      "id": "sonar-AaKSxkUrJ7EgO8WEUFyr",
+      "fingerprint": "sonar:typescript:S8786:src/config.ts",
+      "kind": "sonar_issue",
+      "severity": "MAJOR",
+      "title": "CODE_SMELL: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "riskScore": 60,
+      "evidence": {
+        "filePath": "src/config.ts",
+        "line": 124,
+        "rule": "typescript:S8786",
+        "sonarKey": "AaKSxkUrJ7EgO8WEUFyr",
+        "summary": "MAJOR CODE_SMELL (typescript:S8786) at src/config.ts:124 — Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking."
+      },
+      "status": "pr_opened",
+      "lastCompletedStep": "steward",
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedAt": "2026-12-20T20:55:19.490Z",
+          "finishedAt": "2026-12-20T20:57:26.267Z",
+          "tirionSessionId": "sess_8deaaa2c3ee28940",
+          "exitClassification": "success",
+          "diffLines": 5,
+          "filesChanged": [
+            "src/config.ts"
+          ],
+          "diffPreview": "diff --git a/src/config.ts b/src/config.ts\nindex 8ed2ebb..4a7781d 100644\n--- a/src/config.ts\n+++ b/src/config.ts\n@@ -118,10 +118,13 @@ function resolveDefaultTirionBin(): string {\n \n export function loadEnvConfig(): EnvConfig {\n   loadDotEnv();\n+  const sonarHostUrl = optionalEnv(\"SONAR_HOST_URL\") ?? \"https://sonarcloud.io\";\n+  let end = sonarHostUrl.length;\n+  while (sonarHostUrl[end - 1] === \"/\") end--;\n   return {\n     omegaModel: optionalEnv(\"OMEGA_MODEL\") ?? \"openai:gpt-4.1-mini\",\n     tirionBin: resolveDefaultTirionBin(),\n-    sonarHostUrl: (optionalEnv(\"SONAR_HOST_URL\") ?? \"https://sonarcloud.io\").replace(/\\/+$/u, \"\"),\n+    sonarHostUrl: sonarHostUrl.slice(0, end),\n     sonarToken: optionalEnv(\"SONAR_TOKEN\"),\n     sonarOrganization: optionalEnv(\"SONAR_ORGANIZATION\"),\n     sonarProjectKey: optionalEnv(\"SONAR_PROJECT_KEY\"),",
+          "policyViolations": [],
+          "testPassCount": 3,
+          "testRunCount": 3,
+          "outcome": "passed",
+          "reason": "Passed 3/3 test runs and SonarQube check (PR_PENDING).",
+          "tokensUsed": 104571,
+          "durationMs": 126777,
+          "qualityGateStatus": "PR_PENDING"
+        }
+      ],
+      "updatedAt": "2026-12-20T20:59:41.708Z",
+      "branchName": "lastwatch/sonar-AaKSxkUrJ7EgO8WEUFyr",
+      "commitSha": "c42c52a39b08a745dd87153d2c7781743218b7a0",
+      "prUrl": "https://github.com/Jeffreyryan2005/LastWatch/pull/6",
+      "finalReason": "Opened draft PR #6 after 3/3 passing test runs."
+    },
+    {
+      "id": "sonar-AaKSxkUoJ7EgO8WEUFyq",
+      "fingerprint": "sonar:typescript:S4036:src/integrations/git-worktree.ts",
+      "kind": "sonar_issue",
+      "severity": "MINOR",
+      "title": "VULNERABILITY: Make sure the \"PATH\" variable only contains fixed, unwriteable directories.",
+      "riskScore": 50,
+      "evidence": {
+        "filePath": "src/integrations/git-worktree.ts",
+        "line": 12,
+        "rule": "typescript:S4036",
+        "sonarKey": "AaKSxkUoJ7EgO8WEUFyq",
+        "summary": "MINOR VULNERABILITY (typescript:S4036) at src/integrations/git-worktree.ts:12 — Make sure the \"PATH\" variable only contains fixed, unwriteable directories."
+      },
+      "status": "pr_opened",
+      "lastCompletedStep": "steward",
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedAt": "2026-12-20T21:07:21.417Z",
+          "finishedAt": "2026-12-20T21:10:30.727Z",
+          "tirionSessionId": "sess_f2c8989e4a77b885",
+          "exitClassification": "success",
+          "diffLines": 3,
+          "filesChanged": [
+            "src/integrations/git-worktree.ts"
+          ],
+          "diffPreview": "diff --git a/src/integrations/git-worktree.ts b/src/integrations/git-worktree.ts\nindex 10c0baf..a280ffa 100644\n--- a/src/integrations/git-worktree.ts\n+++ b/src/integrations/git-worktree.ts\n@@ -9,7 +9,8 @@ export interface GitDiffSummary {\n }\n \n function git(repoPath: string, args: string[]): string {\n-  return execFileSync(\"git\", args, {\n+  const gitPath = process.platform === \"win32\" ? \"C:\\\\Program Files\\\\Git\\\\cmd\\\\git.exe\" : \"/usr/bin/git\";\n+  return execFileSync(gitPath, args, {\n     cwd: repoPath,\n     encoding: \"utf8\",\n     stdio: [\"ignore\", \"pipe\", \"pipe\"],",
+          "policyViolations": [],
+          "testPassCount": 3,
+          "testRunCount": 3,
+          "outcome": "passed",
+          "reason": "Passed 3/3 test runs and SonarQube check (PR_PENDING).",
+          "tokensUsed": 145612,
+          "durationMs": 189310,
+          "qualityGateStatus": "PR_PENDING"
+        }
+      ],
+      "updatedAt": "2026-12-20T21:13:23.016Z",
+      "branchName": "lastwatch/sonar-AaKSxkUoJ7EgO8WEUFyq",
+      "commitSha": "6074455df44f2025ca8bbc4f80ea409558db2d3c",
+      "prUrl": "https://github.com/Jeffreyryan2005/LastWatch/pull/9",
+      "finalReason": "Opened draft PR #9 after 3/3 passing test runs."
+    },
+    {
+      "id": "sonar-AaKSxkUmJ7EgO8WEUFyo",
+      "fingerprint": "sonar:typescript:S8786:src/integrations/tests.ts",
+      "kind": "sonar_issue",
+      "severity": "MAJOR",
+      "title": "CODE_SMELL: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "riskScore": 60,
+      "evidence": {
+        "filePath": "src/integrations/tests.ts",
+        "line": 74,
+        "rule": "typescript:S8786",
+        "sonarKey": "AaKSxkUmJ7EgO8WEUFyo",
+        "summary": "MAJOR CODE_SMELL (typescript:S8786) at src/integrations/tests.ts:74 — Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking."
+      },
+      "status": "pr_opened",
+      "lastCompletedStep": "steward",
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedAt": "2026-12-20T20:59:42.518Z",
+          "finishedAt": "2026-12-20T21:02:00.863Z",
+          "tirionSessionId": "sess_ceccf4fa0115e365",
+          "exitClassification": "success",
+          "diffLines": 2,
+          "filesChanged": [
+            "src/integrations/tests.ts"
+          ],
+          "diffPreview": "diff --git a/src/integrations/tests.ts b/src/integrations/tests.ts\nindex 17a263f..309ac74 100644\n--- a/src/integrations/tests.ts\n+++ b/src/integrations/tests.ts\n@@ -71,7 +71,7 @@ export function extractFailedTestNames(output: string): string[] {\n   const names = new Set<string>();\n   for (const rawLine of output.split(/\\r?\\n/u)) {\n     const line = rawLine.trim();\n-    const vitestMatch = /^(?:FAIL|×|✕)\\s+(.+)$/u.exec(line);\n+    const vitestMatch = /^(?:FAIL|×|✕)\\s+(\\S.*)$/u.exec(line);\n     if (vitestMatch?.[1]) {\n       names.add(vitestMatch[1].trim().slice(0, 140));\n       continue;",
+          "policyViolations": [],
+          "testPassCount": 3,
+          "testRunCount": 3,
+          "outcome": "passed",
+          "reason": "Passed 3/3 test runs and SonarQube check (PR_PENDING).",
+          "tokensUsed": 156682,
+          "durationMs": 138345,
+          "qualityGateStatus": "PR_PENDING"
+        }
+      ],
+      "updatedAt": "2026-12-20T21:04:03.351Z",
+      "branchName": "lastwatch/sonar-AaKSxkUmJ7EgO8WEUFyo",
+      "commitSha": "7bfeda590b6b410c6fed22456e68527dccefd9ec",
+      "prUrl": "https://github.com/Jeffreyryan2005/LastWatch/pull/7",
+      "finalReason": "Opened draft PR #7 after 3/3 passing test runs."
+    }
+  ],
+  "crashesRecovered": [],
+  "journal": {
+    "cycle:1:scout": {
+      "completedAt": "2026-12-20T20:55:18.300Z",
+      "summary": "Discovered 6 candidate(s) (6 sonar, 0 audit, 0 flaky)."
+    },
+    "item:sonar-AaKSxkUrJ7EgO8WEUFyr:mechanic": {
+      "completedAt": "2026-12-20T20:57:26.285Z",
+      "summary": "Drafted patch passed policy guardrails."
+    },
+    "item:sonar-AaKSxkUrJ7EgO8WEUFyr:gatekeeper": {
+      "completedAt": "2026-12-20T20:59:36.662Z",
+      "summary": "Passed 3/3 test runs and SonarQube check (PR_PENDING)."
+    },
+    "item:sonar-AaKSxkUrJ7EgO8WEUFyr:done": {
+      "completedAt": "2026-12-20T20:59:41.715Z",
+      "summary": "Opened draft PR #6 after 3/3 passing test runs."
+    },
+    "item:sonar-AaKSxkUmJ7EgO8WEUFyo:mechanic": {
+      "completedAt": "2026-12-20T21:02:00.874Z",
+      "summary": "Drafted patch passed policy guardrails."
+    },
+    "item:sonar-AaKSxkUmJ7EgO8WEUFyo:gatekeeper": {
+      "completedAt": "2026-12-20T21:03:58.555Z",
+      "summary": "Passed 3/3 test runs and SonarQube check (PR_PENDING)."
+    },
+    "item:sonar-AaKSxkUmJ7EgO8WEUFyo:done": {
+      "completedAt": "2026-12-20T21:04:03.356Z",
+      "summary": "Opened draft PR #7 after 3/3 passing test runs."
+    },
+    "item:sonar-AaKSxkUvJ7EgO8WEUFys:mechanic": {
+      "completedAt": "2026-12-20T21:05:10.547Z",
+      "summary": "Drafted patch passed policy guardrails."
+    },
+    "item:sonar-AaKSxkUvJ7EgO8WEUFys:gatekeeper": {
+      "completedAt": "2026-12-20T21:07:14.196Z",
+      "summary": "Passed 3/3 test runs and SonarQube check (PR_PENDING)."
+    },
+    "item:sonar-AaKSxkUvJ7EgO8WEUFys:done": {
+      "completedAt": "2026-12-20T21:07:20.304Z",
+      "summary": "Opened draft PR #8 after 3/3 passing test runs."
+    },
+    "item:sonar-AaKSxkUoJ7EgO8WEUFyq:mechanic": {
+      "completedAt": "2026-12-20T21:10:30.734Z",
+      "summary": "Drafted patch passed policy guardrails."
+    },
+    "item:sonar-AaKSxkUoJ7EgO8WEUFyq:gatekeeper": {
+      "completedAt": "2026-12-20T21:13:16.425Z",
+      "summary": "Passed 3/3 test runs and SonarQube check (PR_PENDING)."
+    },
+    "item:sonar-AaKSxkUoJ7EgO8WEUFyq:done": {
+      "completedAt": "2026-12-20T21:13:23.019Z",
+      "summary": "Opened draft PR #9 after 3/3 passing test runs."
+    }
+  },
+  "totalTirionCalls": 4,
+  "totalTokensUsed": 560860,
+  "baselineGate": {
+    "checkedAt": "2026-12-20T20:53:43.107Z",
+    "status": "OK",
+    "openIssues": 11,
+    "blockerCount": 0,
+    "criticalCount": 0,
+    "bugs": 0,
+    "vulnerabilities": 8,
+    "codeSmells": 3,
+    "conditions": [
+      {
+        "metricKey": "new_reliability_rating",
+        "status": "OK",
+        "actualValue": "1",
+        "errorThreshold": "1"
+      },
+      {
+        "metricKey": "new_security_rating",
+        "status": "OK",
+        "actualValue": "1",
+        "errorThreshold": "1"
+      },
+      {
+        "metricKey": "new_maintainability_rating",
+        "status": "OK",
+        "actualValue": "1",
+        "errorThreshold": "1"
+      },
+      {
+        "metricKey": "new_duplicated_lines_density",
+        "status": "OK",
+        "actualValue": "0.0",
+        "errorThreshold": "3"
+      },
+      {
+        "metricKey": "new_security_hotspots_reviewed",
+        "status": "OK",
+        "actualValue": "100.0",
+        "errorThreshold": "100"
+      }
+    ]
+  },
+  "latestGate": {
+    "checkedAt": "2026-12-20T21:13:23.037Z",
+    "status": "OK",
+    "openIssues": 11,
+    "blockerCount": 0,
+    "criticalCount": 0,
+    "bugs": 0,
+    "vulnerabilities": 8,
+    "codeSmells": 3,
+    "conditions": [
+      {
+        "metricKey": "new_reliability_rating",
+        "status": "OK",
+        "actualValue": "1",
+        "errorThreshold": "1"
+      },
+      {
+        "metricKey": "new_security_rating",
+        "status": "OK",
+        "actualValue": "1",
+        "errorThreshold": "1"
+      },
+      {
+        "metricKey": "new_maintainability_rating",
+        "status": "OK",
+        "actualValue": "1",
+        "errorThreshold": "1"
+      },
+      {
+        "metricKey": "new_duplicated_lines_density",
+        "status": "OK",
+        "actualValue": "0.0",
+        "errorThreshold": "3"
+      },
+      {
+        "metricKey": "new_security_hotspots_reviewed",
+        "status": "OK",
+        "actualValue": "100.0",
+        "errorThreshold": "100"
+      }
+    ]
+  },
+  "finishedAt": "2026-12-20T21:13:23.706Z"
+}

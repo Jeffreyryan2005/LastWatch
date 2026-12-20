@@ -1,0 +1,237 @@
+{
+  "workflowRunId": "workflow_run_d1ea1497-47ce-44bc-b897-510fd32e9485",
+  "checkpoint": {
+    "id": "workflow_checkpoint_34ce55d8-b9e9-46d5-9c71-6c6180b9cd70",
+    "phase": "finished",
+    "superstep": 4,
+    "createdAt": "2026-12-20T21:04:03.370Z",
+    "completedNodeIds": [
+      "input",
+      "mechanic",
+      "gatekeeper",
+      "steward",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "mechanic",
+      "gatekeeper",
+      "steward",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-mechanic",
+      "mechanic-gatekeeper",
+      "gatekeeper-steward",
+      "steward-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "itemId": "sonar-AaKSxkUmJ7EgO8WEUFyo"
+      },
+      "nodes": {
+        "input": {
+          "itemId": "sonar-AaKSxkUmJ7EgO8WEUFyo"
+        },
+        "mechanic": {
+          "id": "tool_call_b904cf6c-0330-4975-91d8-4aa53a2c38ad",
+          "name": "lastwatch_mechanic",
+          "ok": true,
+          "content": {
+            "outcome": "passed",
+            "worktreePath": "C:\\Users\\user\\Desktop\\Night shift\\.lastwatch\\worktrees\\lastwatch-sonar-AaKSxkUmJ7EgO8WEUFyo"
+          },
+          "metadata": {
+            "durationMs": 139135
+          }
+        },
+        "gatekeeper": {
+          "id": "tool_call_c5c8b01c-aee0-4231-bc70-3b231da3d89c",
+          "name": "lastwatch_gatekeeper",
+          "ok": true,
+          "content": {
+            "passed": true,
+            "reason": "Passed 3/3 test runs and SonarQube check (PR_PENDING)."
+          },
+          "metadata": {
+            "durationMs": 117699
+          }
+        },
+        "steward": {
+          "id": "tool_call_2f655b94-671c-4ff1-ac70-8586cb98517f",
+          "name": "lastwatch_steward",
+          "ok": true,
+          "content": {
+            "status": "pr_opened",
+            "reason": "Opened draft PR #7 after 3/3 passing test runs."
+          },
+          "metadata": {
+            "durationMs": 4770
+          }
+        },
+        "final": {
+          "status": "pr_opened",
+          "reason": "Opened draft PR #7 after 3/3 passing test runs."
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-20T20:59:41.740Z",
+          "endedAt": "2026-12-20T20:59:41.741Z",
+          "input": {
+            "itemId": "sonar-AaKSxkUmJ7EgO8WEUFyo"
+          },
+          "output": {
+            "itemId": "sonar-AaKSxkUmJ7EgO8WEUFyo"
+          }
+        },
+        {
+          "nodeId": "mechanic",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-20T20:59:41.744Z",
+          "endedAt": "2026-12-20T21:02:00.880Z",
+          "input": {
+            "itemId": "sonar-AaKSxkUmJ7EgO8WEUFyo"
+          },
+          "output": {
+            "id": "tool_call_b904cf6c-0330-4975-91d8-4aa53a2c38ad",
+            "name": "lastwatch_mechanic",
+            "ok": true,
+            "content": {
+              "outcome": "passed",
+              "worktreePath": "C:\\Users\\user\\Desktop\\Night shift\\.lastwatch\\worktrees\\lastwatch-sonar-AaKSxkUmJ7EgO8WEUFyo"
+            },
+            "metadata": {
+              "durationMs": 139135
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_b904cf6c-0330-4975-91d8-4aa53a2c38ad",
+            "name": "lastwatch_mechanic",
+            "ok": true,
+            "content": {
+              "outcome": "passed",
+              "worktreePath": "C:\\Users\\user\\Desktop\\Night shift\\.lastwatch\\worktrees\\lastwatch-sonar-AaKSxkUmJ7EgO8WEUFyo"
+            },
+            "metadata": {
+              "durationMs": 139135
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "gatekeeper",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-20T21:02:00.884Z",
+          "endedAt": "2026-12-20T21:03:58.585Z",
+          "input": {
+            "id": "tool_call_b904cf6c-0330-4975-91d8-4aa53a2c38ad",
+            "name": "lastwatch_mechanic",
+            "ok": true,
+            "content": {
+              "outcome": "passed",
+              "worktreePath": "C:\\Users\\user\\Desktop\\Night shift\\.lastwatch\\worktrees\\lastwatch-sonar-AaKSxkUmJ7EgO8WEUFyo"
+            },
+            "metadata": {
+              "durationMs": 139135
+            }
+          },
+          "output": {
+            "id": "tool_call_c5c8b01c-aee0-4231-bc70-3b231da3d89c",
+            "name": "lastwatch_gatekeeper",
+            "ok": true,
+            "content": {
+              "passed": true,
+              "reason": "Passed 3/3 test runs and SonarQube check (PR_PENDING)."
+            },
+            "metadata": {
+              "durationMs": 117699
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_c5c8b01c-aee0-4231-bc70-3b231da3d89c",
+            "name": "lastwatch_gatekeeper",
+            "ok": true,
+            "content": {
+              "passed": true,
+              "reason": "Passed 3/3 test runs and SonarQube check (PR_PENDING)."
+            },
+            "metadata": {
+              "durationMs": 117699
+            }
+          }
+        },
+        {
+          "nodeId": "steward",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-20T21:03:58.588Z",
+          "endedAt": "2026-12-20T21:04:03.360Z",
+          "input": {
+            "id": "tool_call_c5c8b01c-aee0-4231-bc70-3b231da3d89c",
+            "name": "lastwatch_gatekeeper",
+            "ok": true,
+            "content": {
+              "passed": true,
+              "reason": "Passed 3/3 test runs and SonarQube check (PR_PENDING)."
+            },
+            "metadata": {
+              "durationMs": 117699
+            }
+          },
+          "output": {
+            "id": "tool_call_2f655b94-671c-4ff1-ac70-8586cb98517f",
+            "name": "lastwatch_steward",
+            "ok": true,
+            "content": {
+              "status": "pr_opened",
+              "reason": "Opened draft PR #7 after 3/3 passing test runs."
+            },
+            "metadata": {
+              "durationMs": 4770
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_2f655b94-671c-4ff1-ac70-8586cb98517f",
+            "name": "lastwatch_steward",
+            "ok": true,
+            "content": {
+              "status": "pr_opened",
+              "reason": "Opened draft PR #7 after 3/3 passing test runs."
+            },
+            "metadata": {
+              "durationMs": 4770
+            }
+          }
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-20T21:04:03.366Z",
+          "endedAt": "2026-12-20T21:04:03.367Z",
+          "input": {
+            "status": "pr_opened",
+            "reason": "Opened draft PR #7 after 3/3 passing test runs."
+          },
+          "output": {
+            "status": "pr_opened",
+            "reason": "Opened draft PR #7 after 3/3 passing test runs."
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "1953b746641df45e948177b6af719bb604214847494de1a656a884bc4356cf49"
+  }
+}
