@@ -33,6 +33,8 @@ export function buildScannerCommand(
     ...(env.sonarOrganization ? [`-Dsonar.organization=${env.sonarOrganization}`] : []),
     `-Dsonar.host.url=${env.sonarHostUrl}`,
     `-Dsonar.branch.name=${branchName}`,
+    "-Dsonar.scm.disabled=true",
+    "-Dsonar.exclusions=node_modules/**,dist/**,runs/**,fixtures/**,.lastwatch/**",
     "-Dsonar.qualitygate.wait=true"
   ];
 
@@ -55,6 +57,8 @@ export function buildScannerCommand(
         `SONAR_TOKEN=${env.sonarToken}`,
         "-e",
         `SONAR_HOST_URL=${env.sonarHostUrl}`,
+        "-v",
+        "lastwatch-sonar-cache:/opt/sonar-scanner/.sonar/cache",
         "-v",
         `${worktreePath}:/usr/src`,
         "sonarsource/sonar-scanner-cli:latest",
@@ -105,7 +109,7 @@ export function scanCandidateWorktree(
   const run = spawnSync(spec.command, spec.args, {
     cwd: worktreePath,
     encoding: "utf8",
-    timeout: 240_000,
+    timeout: 480_000,
     env: {
       ...process.env,
       SONAR_TOKEN: env.sonarToken,

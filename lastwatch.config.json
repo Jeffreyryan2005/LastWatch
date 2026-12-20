@@ -3,7 +3,7 @@
     "repoPath": ".",
     "baseBranch": "main",
     "branchPrefix": "lastwatch/",
-    "testCommand": "npm test",
+    "testCommand": "npm run build && npm test",
     "flakeProbeRuns": 3,
     "verifyPassRuns": 3
   },

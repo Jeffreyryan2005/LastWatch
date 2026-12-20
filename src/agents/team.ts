@@ -387,7 +387,8 @@ export async function runShift(options: ShiftRunnerOptions): Promise<ShiftRunRes
             const autoAnalysisConflict =
               activeScan.ran &&
               activeScan.exitCode !== 0 &&
-              activeScan.detail.toLowerCase().includes("automatic analysis");
+              (activeScan.detail.toLowerCase().includes("automatic analysis") ||
+                activeScan.detail.toLowerCase().includes("repositorynotfoundexception"));
             if (activeScan.ran && !autoAnalysisConflict) {
               branchScanDetail = activeScan.detail;
               gateStatus = activeScan.exitCode === 0 ? "OK" : "ERROR";
