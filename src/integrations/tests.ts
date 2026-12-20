@@ -71,7 +71,7 @@ export function extractFailedTestNames(output: string): string[] {
   const names = new Set<string>();
   for (const rawLine of output.split(/\r?\n/u)) {
     const line = rawLine.trim();
-    const vitestMatch = /^(?:FAIL|×|✕)\s+(.+)$/u.exec(line);
+    const vitestMatch = /^(?:FAIL|×|✕)\s+(\S.*)$/u.exec(line);
     if (vitestMatch?.[1]) {
       names.add(vitestMatch[1].trim().slice(0, 140));
       continue;
