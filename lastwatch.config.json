@@ -24,7 +24,7 @@
     "allowedTypes": ["BUG", "VULNERABILITY", "CODE_SMELL"],
     "blockSuppressionComments": true,
     "blockTestSkipping": true,
-    "openPullRequests": false,
+    "openPullRequests": true,
     "requirePassingQualityGate": true
   },
   "report": {
