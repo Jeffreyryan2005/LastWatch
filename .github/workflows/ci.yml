@@ -28,7 +28,9 @@ jobs:
       - run: npm run build
 
       - name: SonarQube Cloud Scan
-        if: ${{ secrets.SONAR_TOKEN != '' }}
+        # Enable only after turning off Automatic Analysis in SonarQube Cloud
+        # and setting repo variable SONAR_CI_SCAN=true + secret SONAR_TOKEN.
+        if: ${{ vars.SONAR_CI_SCAN == 'true' }}
         uses: SonarSource/sonarqube-scan-action@v5
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

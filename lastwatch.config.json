@@ -9,11 +9,11 @@
   },
   "schedule": {
     "shiftDurationHours": 8,
-    "cycleIntervalMinutes": 25,
+    "cycleIntervalMinutes": 30,
     "maxConcurrentFixes": 1
   },
   "budget": {
-    "maxFixesPerShift": 6,
+    "maxFixesPerShift": 10,
     "maxAttemptsPerItem": 2,
     "maxDiffLines": 120,
     "maxFilesChanged": 5,
