@@ -118,10 +118,13 @@ function resolveDefaultTirionBin(): string {
 
 export function loadEnvConfig(): EnvConfig {
   loadDotEnv();
+  const sonarHostUrl = optionalEnv("SONAR_HOST_URL") ?? "https://sonarcloud.io";
+  let end = sonarHostUrl.length;
+  while (sonarHostUrl[end - 1] === "/") end--;
   return {
     omegaModel: optionalEnv("OMEGA_MODEL") ?? "openai:gpt-4.1-mini",
     tirionBin: resolveDefaultTirionBin(),
-    sonarHostUrl: (optionalEnv("SONAR_HOST_URL") ?? "https://sonarcloud.io").replace(/\/+$/u, ""),
+    sonarHostUrl: sonarHostUrl.slice(0, end),
     sonarToken: optionalEnv("SONAR_TOKEN"),
     sonarOrganization: optionalEnv("SONAR_ORGANIZATION"),
     sonarProjectKey: optionalEnv("SONAR_PROJECT_KEY"),
