@@ -665,7 +665,25 @@ export async function runShift(options: ShiftRunnerOptions): Promise<ShiftRunRes
       );
 
       for (const item of queue) {
-        await runItemPipeline(item);
+        try {
+          await runItemPipeline(item);
+        } catch (itemError) {
+          item.status = "escalated";
+          item.finalReason = `Pipeline error: ${itemError instanceof Error ? itemError.message : String(itemError)}`;
+          item.updatedAt = new Date().toISOString();
+          store.upsertItem(state, item);
+          emit(
+            store,
+            state,
+            {
+              agent: "supervisor",
+              kind: "item.escalated",
+              itemId: item.id,
+              message: item.finalReason
+            },
+            options.onEvent
+          );
+        }
       }
 
       state.completedCycles = cycle;

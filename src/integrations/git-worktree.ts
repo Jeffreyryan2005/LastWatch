@@ -43,6 +43,11 @@ export function createWorktree(
   if (existsSync(worktreePath)) {
     removeWorktree(repoPath, worktreePath);
   }
+  try {
+    git(repoPath, ["worktree", "prune"]);
+  } catch {
+    // Nothing to prune.
+  }
   git(repoPath, ["worktree", "add", "-B", branchName, worktreePath, baseBranch]);
   const parentModules = join(repoPath, "node_modules");
   const childModules = join(worktreePath, "node_modules");

@@ -128,6 +128,20 @@ export function extractTokensUsed(payload: TirionResultPayload | undefined): num
   return sessionSum > 0 ? sessionSum : undefined;
 }
 
+const supervisorByStore = new Map<string, SubagentSupervisor>();
+
+function getSupervisor(runsDir: string): SubagentSupervisor {
+  const storePath = join(runsDir, "tirion-subagent-sessions.json");
+  const existing = supervisorByStore.get(storePath);
+  if (existing) return existing;
+  const created = new SubagentSupervisor({
+    supervisorId: "lastwatch-mechanic",
+    store: new FileSubagentSessionStore(storePath)
+  });
+  supervisorByStore.set(storePath, created);
+  return created;
+}
+
 /**
  * Supervises headless `tirion --prompt` through Omega's SubagentSupervisor and
  * LocalSandbox so every coding invocation is persisted, traceable, and bounded
@@ -136,11 +150,7 @@ export function extractTokensUsed(payload: TirionResultPayload | undefined): num
 export async function runTirionFixWithOmega(request: TirionFixRequest): Promise<TirionFixResult> {
   const started = Date.now();
   const prompt = buildTirionPrompt(request.item, request.attempt, request.previousFailureReason);
-  const storePath = join(request.runsDir, "tirion-subagent-sessions.json");
-  const supervisor = new SubagentSupervisor({
-    supervisorId: "lastwatch-mechanic",
-    store: new FileSubagentSessionStore(storePath)
-  });
+  const supervisor = getSupervisor(request.runsDir);
 
   const profile = createShellSubagentProfile({
     id: `tirion-${request.item.id}-a${request.attempt}`,

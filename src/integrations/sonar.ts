@@ -149,7 +149,7 @@ export class SonarClient {
         : issue.component;
 
       return {
-        id: `sonar-${issue.key.slice(0, 10)}`,
+        id: `sonar-${issue.key}`,
         fingerprint: `sonar:${issue.rule}:${filePath}:${issue.line ?? 0}`,
         kind: "sonar_issue",
         severity: issue.severity,
