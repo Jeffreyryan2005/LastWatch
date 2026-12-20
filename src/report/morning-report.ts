@@ -413,11 +413,26 @@ export function buildWebhookPayload(
   format: "discord" | "slack"
 ): Record<string, unknown> {
   const groups = categorize(state.items);
-  const summary = [
-    `**LastWatch handover — \`${state.shiftId}\`**`,
+  const topFixed = groups.fixed.slice(0, 3).map((item) => {
+    const ref = item.prUrl ? ` (${item.prUrl})` : "";
+    return `- [ok] ${item.title}${ref}`;
+  });
+  const topRefused = [...groups.reverted, ...groups.escalated, ...groups.quarantined]
+    .slice(0, 3)
+    .map((item) => `- [${item.status}] ${item.title} — ${item.finalReason ?? item.evidence.summary}`);
+
+  const lines = [
+    `**LastWatch morning handover — \`${state.shiftId}\`**`,
     shiftHeadline(state),
-    `Fixed: ${groups.fixed.length} | Reverted: ${groups.reverted.length} | Escalated/Quarantined: ${groups.escalated.length + groups.quarantined.length} | SonarQube: ${state.latestGate?.status ?? "UNCONFIGURED"}`
-  ].join("\n");
+    `Fixed: ${groups.fixed.length} | Reverted: ${groups.reverted.length} | Needs human: ${groups.escalated.length + groups.quarantined.length} | SonarQube: ${state.latestGate?.status ?? "UNCONFIGURED"} | Tirion tokens: ${state.totalTokensUsed.toLocaleString()}`
+  ];
+  if (topFixed.length > 0) {
+    lines.push("", "**Ready to review:**", ...topFixed);
+  }
+  if (topRefused.length > 0) {
+    lines.push("", "**What I refused or broke (honest log):**", ...topRefused);
+  }
+  const summary = lines.join("\n").slice(0, 1900);
 
   return format === "discord" ? { content: summary } : { text: summary };
 }

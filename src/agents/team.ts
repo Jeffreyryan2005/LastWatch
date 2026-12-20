@@ -384,15 +384,22 @@ export async function runShift(options: ShiftRunnerOptions): Promise<ShiftRunRes
           let branchScanDetail: string | undefined;
           if (sonar.isConfigured()) {
             const activeScan = scanCandidateWorktree(cwd, branchName, env);
-            if (activeScan.ran) {
+            const autoAnalysisConflict =
+              activeScan.ran &&
+              activeScan.exitCode !== 0 &&
+              activeScan.detail.toLowerCase().includes("automatic analysis");
+            if (activeScan.ran && !autoAnalysisConflict) {
               branchScanDetail = activeScan.detail;
               gateStatus = activeScan.exitCode === 0 ? "OK" : "ERROR";
+            } else if (autoAnalysisConflict) {
+              branchScanDetail =
+                "SonarQube Automatic Analysis is enabled; fell back to remote quality-gate read (PR decoration scans the branch on push).";
             }
             const gate = await sonar.fetchQualityGate(
-              activeScan.ran ? branchName : config.target.baseBranch
+              activeScan.ran && !autoAnalysisConflict ? branchName : config.target.baseBranch
             ).catch(() => sonar.fetchQualityGate(config.target.baseBranch));
             state.latestGate = gate;
-            if (!activeScan.ran) {
+            if (!activeScan.ran || autoAnalysisConflict) {
               gateStatus = gate.status === "UNCONFIGURED" ? "SKIPPED" : gate.status;
             }
             emit(
@@ -499,6 +506,24 @@ export async function runShift(options: ShiftRunnerOptions): Promise<ShiftRunRes
             }
             item.status = item.attempts.length >= config.budget.maxAttemptsPerItem ? "escalated" : "reverted";
             item.finalReason = lastAttempt?.reason ?? "Verification failed; reverted safely.";
+            if (config.policy.openPullRequests && github.isConfigured() && lastAttempt?.policyViolations.length) {
+              try {
+                const issue = await github.openIssue({
+                  title: `[LastWatch] Needs human: ${item.title}`,
+                  body: [
+                    `LastWatch refused to apply an automated patch for \`${item.id}\` and reverted the worktree cleanly.`,
+                    "",
+                    `- **Evidence:** ${item.evidence.summary}`,
+                    `- **Why refused:** ${item.finalReason}`,
+                    `- **Policy blocks:** ${lastAttempt.policyViolations.join("; ")}`
+                  ].join("\n"),
+                  labels: ["lastwatch", "needs-human"]
+                });
+                item.issueUrl = issue.url;
+              } catch {
+                // Non-fatal: report still documents the refusal.
+              }
+            }
             memory.record({
               fingerprint: item.fingerprint,
               outcome: "rejected",
