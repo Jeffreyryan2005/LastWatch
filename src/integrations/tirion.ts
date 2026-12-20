@@ -32,12 +32,25 @@ export interface TirionFixResult {
 interface TirionResultPayload {
   session_id?: string;
   exit_classification?: string;
+  final_text?: string;
   summary?: string;
   response?: string;
+  effective_model?: string;
   usage?: {
     total_tokens?: number;
     input_tokens?: number;
     output_tokens?: number;
+    turn?: {
+      input_tokens?: number;
+      output_tokens?: number;
+      cached_input_tokens?: number;
+      estimated_usd_micros?: number;
+      subscription_covered_usd_micros?: number;
+    };
+    session?: {
+      input_tokens?: number;
+      output_tokens?: number;
+    };
   };
 }
 
@@ -87,16 +100,32 @@ function classifyExit(
   return exitCode === 0 ? "success" : "error";
 }
 
-function parseResultJson(stdout: string): TirionResultPayload | undefined {
-  const trimmed = stdout.trim();
-  if (!trimmed) return undefined;
-  const start = trimmed.lastIndexOf("{");
-  if (start === -1) return undefined;
-  try {
-    return JSON.parse(trimmed.slice(start)) as TirionResultPayload;
-  } catch {
-    return undefined;
+export function parseResultJson(stdout: string): TirionResultPayload | undefined {
+  const lines = stdout.split(/\r?\n/u);
+  for (let i = lines.length - 1; i >= 0; i -= 1) {
+    const line = lines[i]?.trim();
+    if (!line || !line.startsWith("{") || !line.endsWith("}")) continue;
+    try {
+      const parsed = JSON.parse(line) as TirionResultPayload;
+      if (parsed && typeof parsed === "object" && ("session_id" in parsed || "exit_classification" in parsed)) {
+        return parsed;
+      }
+    } catch {
+      // Keep scanning previous lines.
+    }
   }
+  return undefined;
+}
+
+export function extractTokensUsed(payload: TirionResultPayload | undefined): number | undefined {
+  if (!payload?.usage) return undefined;
+  if (typeof payload.usage.total_tokens === "number") return payload.usage.total_tokens;
+  const turnInput = payload.usage.turn?.input_tokens ?? payload.usage.input_tokens ?? 0;
+  const turnOutput = payload.usage.turn?.output_tokens ?? payload.usage.output_tokens ?? 0;
+  const turnSum = turnInput + turnOutput;
+  if (turnSum > 0) return turnSum;
+  const sessionSum = (payload.usage.session?.input_tokens ?? 0) + (payload.usage.session?.output_tokens ?? 0);
+  return sessionSum > 0 ? sessionSum : undefined;
 }
 
 /**
@@ -148,9 +177,7 @@ export async function runTirionFixWithOmega(request: TirionFixRequest): Promise<
   const exitCode = finished.result?.exitCode ?? null;
   const parsed = parseResultJson(stdout);
   const exitClassification = classifyExit(parsed?.exit_classification, exitCode, finished.status);
-  const tokensUsed =
-    parsed?.usage?.total_tokens ??
-    ((parsed?.usage?.input_tokens ?? 0) + (parsed?.usage?.output_tokens ?? 0) || undefined);
+  const tokensUsed = extractTokensUsed(parsed);
 
   return {
     ...(parsed?.session_id ? { sessionId: parsed.session_id } : {}),
@@ -163,6 +190,7 @@ export async function runTirionFixWithOmega(request: TirionFixRequest): Promise<
     durationMs: Date.now() - started,
     summary:
       parsed?.summary ??
+      parsed?.final_text?.slice(0, 240) ??
       parsed?.response?.slice(0, 240) ??
       (exitClassification === "success"
         ? "Tirion exited cleanly."
