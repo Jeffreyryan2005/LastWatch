@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, rmSync } from "node:fs";
+import { existsSync, lstatSync, mkdirSync, rmSync, symlinkSync, unlinkSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 export interface GitDiffSummary {
@@ -44,10 +44,27 @@ export function createWorktree(
     removeWorktree(repoPath, worktreePath);
   }
   git(repoPath, ["worktree", "add", "-B", branchName, worktreePath, baseBranch]);
+  const parentModules = join(repoPath, "node_modules");
+  const childModules = join(worktreePath, "node_modules");
+  if (existsSync(parentModules) && !existsSync(childModules)) {
+    symlinkSync(parentModules, childModules, "junction");
+  }
   return worktreePath;
 }
 
+function unlinkNodeModulesJunction(worktreePath: string): void {
+  const childModules = join(worktreePath, "node_modules");
+  try {
+    if (lstatSync(childModules).isSymbolicLink()) {
+      unlinkSync(childModules);
+    }
+  } catch {
+    // Not present or not a symlink.
+  }
+}
+
 export function removeWorktree(repoPath: string, worktreePath: string): void {
+  unlinkNodeModulesJunction(worktreePath);
   try {
     git(repoPath, ["worktree", "remove", "--force", worktreePath]);
   } catch {
