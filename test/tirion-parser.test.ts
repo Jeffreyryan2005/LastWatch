@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { extractTokensUsed, parseResultJson } from "../src/integrations/tirion.js";
+import { buildTirionPrompt, extractTokensUsed, parseResultJson } from "../src/integrations/tirion.js";
 
 describe("Tirion result-json parsing", () => {
   it("parses Tirion 0.5 result-json line including nested route objects", () => {
@@ -31,5 +31,29 @@ describe("Tirion result-json parsing", () => {
   it("returns undefined for non-JSON output", () => {
     expect(parseResultJson("plain log output")).toBeUndefined();
     expect(extractTokensUsed(undefined)).toBeUndefined();
+  });
+
+  it("builds strict Tirion prompts including file, rule, and previous failure reason", () => {
+    const prompt = buildTirionPrompt(
+      {
+        id: "item-1",
+        fingerprint: "sonar:S1:src/a.ts",
+        kind: "sonar_issue",
+        severity: "CRITICAL",
+        title: "BUG: example",
+        riskScore: 95,
+        evidence: { filePath: "src/a.ts", line: 12, rule: "typescript:S1", summary: "Fix null check" },
+        status: "fixing",
+        lastCompletedStep: "triaged",
+        attempts: [],
+        updatedAt: new Date().toISOString()
+      },
+      2,
+      "Policy blocked NOSONAR"
+    );
+    expect(prompt).toContain("src/a.ts:12");
+    expect(prompt).toContain("typescript:S1");
+    expect(prompt).toContain("Policy blocked NOSONAR");
+    expect(prompt).toContain("Never add NOSONAR");
   });
 });
