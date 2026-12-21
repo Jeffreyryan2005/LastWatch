@@ -93,6 +93,31 @@ npm run test:crash-recovery
 
 `npm run test:crash-recovery` spawns a separate Node.js child process running a real shift against a temporary git repository, sends `SIGKILL` mid-flight while item #2 is running, restarts from the saved checkpoint, and asserts that item #1 ran exactly once and that the morning report documents the recovery.
 
+## Verified Results (Dec 20–21, 2026)
+
+| Metric | Baseline (`b72fe4f`) | After LastWatch (`ad414c9`) |
+|---|---|---|
+| Quality gate (`Sonar way`, untouched) | `Passed` (Automatic Analysis, no coverage) | **`Passed` (`OK`)** via GitHub Actions CI |
+| Open issues | `11` | **`0`** |
+| Security rating / vulnerabilities | `C` / `8` | **`A` / `0`** |
+| Reliability rating / bugs | `A` / `0` | **`A` / `0`** |
+| Maintainability rating / code smells | `A` / `3` | **`A` / `0`** |
+| Code coverage (Vitest `lcov.info`) | N/A | **`71.7%` overall / `81.6%` new code** |
+| Duplicated lines | `0.7%` | **`0.0%`** |
+
+### Proof Artifacts
+
+- **SonarQube Cloud dashboard:** [Jeffreyryan2005_LastWatch](https://sonarcloud.io/project/overview?id=Jeffreyryan2005_LastWatch)
+- **8h 1m continuous unattended run log:** [`runs/shift-2026-12-20t1101z/events.jsonl`](runs/shift-2026-12-20t1101z/events.jsonl) (`16/16` cycles, `128` events, `11` Tirion invocations, `1,148,933` tokens — honestly reverted all fixes when SonarCloud's Free plan refused non-`main` branch gate lookups)
+- **Verified follow-up PR shift:** [`runs/shift-2026-12-20t2053z/events.jsonl`](runs/shift-2026-12-20t2053z/events.jsonl) (`19m 40s`, `4/4` clean fixes merged):
+  - [PR #6](https://github.com/Jeffreyryan2005/LastWatch/pull/6) — `src/config.ts` (`typescript:S8786`, 5 lines)
+  - [PR #7](https://github.com/Jeffreyryan2005/LastWatch/pull/7) — `src/integrations/tests.ts` (`typescript:S8786`, 2 lines)
+  - [PR #8](https://github.com/Jeffreyryan2005/LastWatch/pull/8) — `scripts/smoke-tirion.mjs` (`javascript:S4036`, 11 lines)
+  - [PR #9](https://github.com/Jeffreyryan2005/LastWatch/pull/9) — `src/integrations/git-worktree.ts` (`typescript:S4036`, 3 lines)
+- **Protected-file refusals (`needs-human` issues):** [Issue #4](https://github.com/Jeffreyryan2005/LastWatch/issues/4) · [Issue #5](https://github.com/Jeffreyryan2005/LastWatch/issues/5)
+- **Latest Morning Handover Report:** [`runs/latest-report/morning-report.html`](runs/latest-report/morning-report.html) · [`MORNING_REPORT.md`](runs/latest-report/MORNING_REPORT.md)
+- **Green GitHub Actions CI (`typecheck` + `build` + `test --coverage` + SonarQube):** [Run `50731907295`](https://github.com/Jeffreyryan2005/LastWatch/actions/runs/50731907295)
+
 ## Run Logs
 
 Unattended shift logs (6+ continuous hours) are committed under `runs/<shiftId>/events.jsonl` alongside the generated handover in `runs/latest-report/`.
