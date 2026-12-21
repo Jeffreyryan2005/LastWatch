@@ -76,7 +76,7 @@ export function extractFailedTestNames(output: string): string[] {
       names.add(vitestMatch[1].trim().slice(0, 140));
       continue;
     }
-    const nodeTestMatch = /^not ok \d+\s+-\s+(.+)$/u.exec(line);
+    const nodeTestMatch = /^not ok \d+\s+-\s+(\S.*)$/u.exec(line);
     if (nodeTestMatch?.[1]) {
       names.add(nodeTestMatch[1].trim().slice(0, 140));
     }

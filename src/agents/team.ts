@@ -591,13 +591,23 @@ export async function runShift(options: ShiftRunnerOptions): Promise<ShiftRunRes
     });
 
     const workflow = buildOmegaItemWorkflow();
-    if (existsSync(cpFile)) {
-      const saved = JSON.parse(readFileSync(cpFile, "utf8")) as {
-        checkpoint: Parameters<AgentWorkflowRunner["resume"]>[2] extends { checkpoint?: infer C } ? C : never;
-      };
-      await runner.resume(workflow, { input: { itemId: item.id } }, { checkpoint: saved.checkpoint });
-    } else {
-      await runner.run(workflow, { input: { itemId: item.id } });
+    const runResult = existsSync(cpFile)
+      ? await runner.resume(
+          workflow,
+          { input: { itemId: item.id } },
+          {
+            checkpoint: (
+              JSON.parse(readFileSync(cpFile, "utf8")) as {
+                checkpoint: Parameters<AgentWorkflowRunner["resume"]>[2] extends { checkpoint?: infer C } ? C : never;
+              }
+            ).checkpoint
+          }
+        )
+      : await runner.run(workflow, { input: { itemId: item.id } });
+
+    if (runResult.status === "failed") {
+      const failedStep = runResult.steps.find((s) => s.status === "failed");
+      throw new Error(failedStep?.error ?? `Omega workflow failed for ${item.id}.`);
     }
   };
 
