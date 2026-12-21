@@ -89,7 +89,9 @@ export function collectWorkingDiff(worktreePath: string): GitDiffSummary {
   const statusLines = git(worktreePath, ["status", "--porcelain"])
     .split(/\r?\n/u)
     .filter((line) => line.trim().length > 0);
-  const filesChanged = statusLines.map((line) => line.slice(3).trim());
+  const filesChanged = statusLines
+    .map((line) => line.slice(3).trim())
+    .filter((filePath) => filePath !== "node_modules" && !filePath.startsWith("node_modules/"));
   const unifiedDiff = git(worktreePath, ["diff", "HEAD"]);
   let totalDiffLines = 0;
   for (const line of unifiedDiff.split(/\r?\n/u)) {

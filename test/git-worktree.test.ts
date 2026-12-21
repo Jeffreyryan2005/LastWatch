@@ -18,7 +18,7 @@ function makeRepo(): string {
   execFileSync("git", ["init", "-b", "main"], { cwd: dir, stdio: "ignore" });
   execFileSync("git", ["config", "user.email", "t@lastwatch.local"], { cwd: dir, stdio: "ignore" });
   execFileSync("git", ["config", "user.name", "Test"], { cwd: dir, stdio: "ignore" });
-  writeFileSync(join(dir, ".gitignore"), "node_modules/\n", "utf8");
+  writeFileSync(join(dir, ".gitignore"), "node_modules\n", "utf8");
   writeFileSync(join(dir, "a.js"), "export const a = 1;\n", "utf8");
   mkdirSync(join(dir, "node_modules", "pkg"), { recursive: true });
   writeFileSync(join(dir, "node_modules", "pkg", "index.js"), "module.exports = 1;\n", "utf8");
