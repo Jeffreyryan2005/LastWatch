@@ -24,8 +24,8 @@ jobs:
 
       - run: npm ci
       - run: npm run typecheck
-      - run: npm test -- --coverage
       - run: npm run build
+      - run: npm test -- --coverage
 
       - name: SonarQube Cloud Scan
         # Enable only after turning off Automatic Analysis in SonarQube Cloud
