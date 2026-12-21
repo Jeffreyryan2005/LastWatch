@@ -4,6 +4,7 @@ import { join, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
 import { runTirionFixWithOmega } from "../dist/integrations/tirion.js";
 
+const gitBin = process.platform === "win32" ? "C:\\Program Files\\Git\\cmd\\git.exe" : "/usr/bin/git";
 const tirionCandidate =
   process.env.TIRION_BIN ||
   (process.platform === "win32" && process.env.LOCALAPPDATA
@@ -14,16 +15,16 @@ const workDir = mkdtempSync(join(tmpdir(), "lastwatch-smoke-"));
 const runsDir = mkdtempSync(join(tmpdir(), "lastwatch-smoke-runs-"));
 
 try {
-  execFileSync("git", ["init", "-b", "main"], { cwd: workDir, stdio: "ignore" });
-  execFileSync("git", ["config", "user.email", "smoke@lastwatch.local"], { cwd: workDir, stdio: "ignore" });
-  execFileSync("git", ["config", "user.name", "LastWatch Smoke"], { cwd: workDir, stdio: "ignore" });
+  execFileSync(gitBin, ["init", "-b", "main"], { cwd: workDir, stdio: "ignore" });
+  execFileSync(gitBin, ["config", "user.email", "smoke@lastwatch.local"], { cwd: workDir, stdio: "ignore" });
+  execFileSync(gitBin, ["config", "user.name", "LastWatch Smoke"], { cwd: workDir, stdio: "ignore" });
   writeFileSync(
     join(workDir, "math.js"),
     "export function add(a, b) {\n  return a - b;\n}\n",
     "utf8"
   );
-  execFileSync("git", ["add", "-A"], { cwd: workDir, stdio: "ignore" });
-  execFileSync("git", ["commit", "-m", "seed buggy add()"], { cwd: workDir, stdio: "ignore" });
+  execFileSync(gitBin, ["add", "-A"], { cwd: workDir, stdio: "ignore" });
+  execFileSync(gitBin, ["commit", "-m", "seed buggy add()"], { cwd: workDir, stdio: "ignore" });
 
   console.log(`Running live Omega -> Tirion smoke test using: ${tirionCandidate}`);
   const result = await runTirionFixWithOmega({
