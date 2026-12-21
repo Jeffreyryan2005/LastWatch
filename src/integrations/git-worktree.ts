@@ -9,7 +9,8 @@ export interface GitDiffSummary {
 }
 
 function git(repoPath: string, args: string[]): string {
-  return execFileSync("git", args, {
+  const gitPath = process.platform === "win32" ? "C:\\Program Files\\Git\\cmd\\git.exe" : "/usr/bin/git";
+  return execFileSync(gitPath, args, {
     cwd: repoPath,
     encoding: "utf8",
     stdio: ["ignore", "pipe", "pipe"],
